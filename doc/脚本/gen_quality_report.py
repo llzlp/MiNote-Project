@@ -235,6 +235,16 @@ def main():
               "并有 119 处重复代码块（6 行窗口），说明复杂度集中在少数“巨型方法”上，"
               "与人工阅读得到的“职责过载”结论一致。")
 
+    h(doc, "4.1 已修复的问题（维护阶段同步整改）", 2)
+    para(doc, "结合本报告的问题清单，小组在维护阶段同步整改了可用性类问题，"
+              "整改后重新编译验证通过，未引入新的错误：")
+    table(doc, ["序号", "规则", "修复方式", "数量"],
+          [("1", "RtlHardcoded", "布局中的 paddingLeft/Right 与对齐属性统一改为 start/end，共涉及 6 个布局文件", "32 处"),
+           ("2", "ContentDescription", "为 note_edit、note_item、widget_2x、widget_4x 中的 ImageView 补充内容描述", "4 个布局"),
+           ("3", "TypographyEllipsis", "文案中的三个点号统一替换为省略号字符", "15 处")])
+    para(doc, "未修复的项也做了说明：MissingTranslation 需要补多语言文案，属于翻译工作量；"
+              "UnusedResources 涉及删除资源，需逐个确认未被反射或动态引用，风险较高，"
+              "因此在本次实践中仅做记录、未做删除。")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     doc.save(OUT)
     print("saved:", OUT)
