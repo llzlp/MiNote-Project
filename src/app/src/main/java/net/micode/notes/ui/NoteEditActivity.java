@@ -473,6 +473,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
          */
         mWordCount = (TextView) findViewById(R.id.tv_word_count);
         findViewById(R.id.btn_insert_time).setOnClickListener(this);
+        findViewById(R.id.btn_export_md).setOnClickListener(this);
         mNoteEditor.addTextChangedListener(mWordCountWatcher);
         updateWordCount(mNoteEditor.getText());
     }
@@ -560,6 +561,8 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                     -                    View.VISIBLE);
         } else if (id == R.id.btn_insert_time) {
             insertTimestamp();
+        } else if (id == R.id.btn_export_md) {
+            exportMarkdown();
         } else if (sBgSelectorBtnsMap.containsKey(id)) {
             findViewById(sBgSelectorSelectionMap.get(mWorkingNote.getBgColorId())).setVisibility(
                     View.GONE);

@@ -147,6 +147,17 @@
                 android:paddingBottom="2dip"
                 android:text="@string/insert_time"
                 android:textColor="#FF3B6EC6" />
+
+            <TextView
+                android:id="@+id/btn_export_md"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="10dip"
+                android:paddingRight="4dip"
+                android:paddingTop="2dip"
+                android:paddingBottom="2dip"
+                android:text="@string/export_md_short"
+                android:textColor="#FF3B6EC6" />
         </LinearLayout>
     </LinearLayout>
 
