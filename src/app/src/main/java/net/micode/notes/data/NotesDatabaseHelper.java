@@ -39,7 +39,7 @@ import net.micode.notes.data.Notes.NoteColumns;
 public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "note.db";
 
-    private static final int DB_VERSION = 5;
+    private static final int DB_VERSION = 6;
 
     public interface TABLE {
         public static final String NOTE = "note";
@@ -70,7 +70,8 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             NoteColumns.ORIGIN_PARENT_ID + " INTEGER NOT NULL DEFAULT 0," +
             NoteColumns.GTASK_ID + " TEXT NOT NULL DEFAULT ''," +
             NoteColumns.VERSION + " INTEGER NOT NULL DEFAULT 0," +
-            NoteColumns.PINNED + " INTEGER NOT NULL DEFAULT 0" +
+            NoteColumns.PINNED + " INTEGER NOT NULL DEFAULT 0," +
+            NoteColumns.TAG + " TEXT NOT NULL DEFAULT ''" +
         ")";
 
     private static final String CREATE_DATA_TABLE_SQL =
@@ -343,6 +344,11 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             oldVersion++;
         }
 
+        if (oldVersion == 5) {
+            upgradeToV6(db);
+            oldVersion++;
+        }
+
         if (reCreateTriggers) {
             reCreateNoteTableTriggers(db);
             reCreateDataTableTriggers(db);
@@ -390,5 +396,18 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private void upgradeToV5(SQLiteDatabase db) {
         db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.PINNED
                 + " INTEGER NOT NULL DEFAULT 0");
+    }
+
+    /**
+     * v6：为便签表增加标签列，并建立标签索引。
+     *
+     * 标签用 TEXT 存单个标签而不是建关联表：本项目一个便签只打一个标签，
+     * 建多对多表属于过度设计，反而增加联表查询成本。
+     */
+    private void upgradeToV6(SQLiteDatabase db) {
+        db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.TAG
+                + " TEXT NOT NULL DEFAULT ''");
+        db.execSQL("CREATE INDEX IF NOT EXISTS note_tag_index ON " + TABLE.NOTE
+                + "(" + NoteColumns.TAG + ")");
     }
 }

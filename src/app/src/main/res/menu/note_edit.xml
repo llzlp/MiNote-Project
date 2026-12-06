@@ -67,6 +67,18 @@
         android:title="@string/menu_note_info" />
 
     <item
+        android:id="@+id/menu_set_tag"
+        android:title="@string/menu_set_tag" />
+
+    <item
+        android:id="@+id/menu_clear_tag"
+        android:title="@string/menu_clear_tag" />
+
+    <item
+        android:id="@+id/menu_restore"
+        android:title="@string/menu_restore" />
+
+    <item
         android:id="@+id/menu_delete_remind"
         android:title="@string/menu_remove_remind" />
 </menu>

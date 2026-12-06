@@ -165,4 +165,11 @@
     <string name="note_info_format">字数：%1$d\n行数：%2$d\n段落数：%3$d\n字符数（含空白）：%4$d\n预计阅读：约 %5$d 分钟\n创建时间：%6$s\n修改时间：%7$s\n置顶状态：%8$s</string>
     <string name="note_info_pinned">已置顶</string>
     <string name="note_info_unpinned">未置顶</string>
+    <string name="menu_set_tag">设置标签</string>
+    <string name="menu_clear_tag">清除标签</string>
+    <string name="menu_restore">恢复到原文件夹</string>
+    <string name="tag_hint">输入标签，例如：工作</string>
+    <string name="tag_saved">已添加标签 #%1$s</string>
+    <string name="tag_cleared">已清除标签</string>
+    <string name="restore_success">已恢复到原文件夹</string>
 </resources>

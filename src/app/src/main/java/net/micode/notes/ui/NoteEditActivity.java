@@ -636,6 +636,16 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             menu.findItem(R.id.menu_delete_remind).setVisible(false);
         }
         // 通话记录类型的便签没有置顶项，findItem 可能为空，必须先判空
+        // 回收站里的便签只提供“恢复”，置顶与标签对它没有意义
+        boolean inTrash = mWorkingNote.getFolderId() == Notes.ID_TRASH_FOLER;
+        MenuItem restoreItem = menu.findItem(R.id.menu_restore);
+        if (restoreItem != null) {
+            restoreItem.setVisible(inTrash);
+        }
+        MenuItem tagItem = menu.findItem(R.id.menu_set_tag);
+        if (tagItem != null) {
+            tagItem.setVisible(!inTrash);
+        }
         MenuItem pinItem = menu.findItem(R.id.menu_pin);
         if (pinItem != null) {
             refreshPinnedState();
@@ -691,6 +701,12 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             duplicateNote();
         } else if (itemId == R.id.menu_note_info) {
             showNoteInfo();
+        } else if (itemId == R.id.menu_set_tag) {
+            setTag();
+        } else if (itemId == R.id.menu_clear_tag) {
+            clearTag();
+        } else if (itemId == R.id.menu_restore) {
+            restoreFromTrash();
         } else if (itemId == R.id.menu_delete_remind) {
             mWorkingNote.setAlertDate(0, false);
         }
@@ -1204,5 +1220,131 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         }
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
         return format.format(new Date(millis));
+    }
+
+    private static final String[] TAG_PROJECTION = new String[] {
+            Notes.NoteColumns.TAG
+    };
+
+    private static final String[] ORIGIN_PROJECTION = new String[] {
+            Notes.NoteColumns.ORIGIN_PARENT_ID
+    };
+
+    /**
+     * 弹出设置标签的对话框，输入框预填当前标签，便于在原标签上修改。
+     */
+    private void setTag() {
+        final EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setHint(R.string.tag_hint);
+        String current = queryTag();
+        if (current != null) {
+            input.setText(current);
+            input.setSelection(current.length());
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.menu_set_tag)
+                .setView(input)
+                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        saveTag(input.getText().toString());
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /**
+     * 清除标签：与设置标签共用写入逻辑，传空串即清除。
+     */
+    private void clearTag() {
+        saveTag("");
+    }
+
+    /**
+     * 写入标签并给出提示。
+     *
+     * 这里做了三件轻量的规范化：去掉首尾空白、剥掉用户自己输入的 # 前缀、
+     * 截断到 12 个字符。规范化的理由是标签要显示在列表与信息框里，
+     * 过长会挤掉正文摘要，重复的 # 则会让显示出现“##标签”。
+     */
+    private void saveTag(String tag) {
+        if (mWorkingNote == null || mWorkingNote.getNoteId() <= 0) {
+            return;
+        }
+        String normalized = (tag == null) ? "" : tag.trim();
+        if (normalized.startsWith("#")) {
+            normalized = normalized.substring(1).trim();
+        }
+        if (normalized.length() > 12) {
+            normalized = normalized.substring(0, 12);
+        }
+        ContentValues values = new ContentValues();
+        values.put(Notes.NoteColumns.TAG, normalized);
+        getContentResolver().update(
+                ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, mWorkingNote.getNoteId()),
+                values, null, null);
+        Toast.makeText(this, normalized.length() == 0 ? getString(R.string.tag_cleared)
+                : getString(R.string.tag_saved, normalized), Toast.LENGTH_SHORT).show();
+    }
+
+    /**
+     * 读取当前便签的标签，只投影一列。
+     */
+    private String queryTag() {
+        if (mWorkingNote == null || mWorkingNote.getNoteId() <= 0) {
+            return null;
+        }
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(
+                    ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, mWorkingNote.getNoteId()),
+                    TAG_PROJECTION, null, null, null);
+            if (cursor != null && cursor.moveToFirst()) {
+                return cursor.getString(0);
+            }
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 把回收站中的便签恢复到它被删除前所在的文件夹。
+     *
+     * 恢复依据是 origin_parent_id：便签移入回收站时原文件夹会被记录在这里，
+     * 因此不需要用户再选一次目标文件夹；如果该字段缺失（历史数据），
+     * 退化为恢复到根目录，保证一定能恢复而不是失败。
+     */
+    private void restoreFromTrash() {
+        if (mWorkingNote == null || mWorkingNote.getNoteId() <= 0) {
+            return;
+        }
+        long originParentId = 0;
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(
+                    ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, mWorkingNote.getNoteId()),
+                    ORIGIN_PROJECTION, null, null, null);
+            if (cursor != null && cursor.moveToFirst()) {
+                originParentId = cursor.getLong(0);
+            }
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+        if (originParentId <= 0) {
+            originParentId = Notes.ID_ROOT_FOLDER;
+        }
+        ContentValues values = new ContentValues();
+        values.put(Notes.NoteColumns.PARENT_ID, originParentId);
+        getContentResolver().update(
+                ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, mWorkingNote.getNoteId()),
+                values, null, null);
+        Toast.makeText(this, R.string.restore_success, Toast.LENGTH_SHORT).show();
+        finish();
     }
 }

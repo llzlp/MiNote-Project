@@ -180,6 +180,12 @@ public class Notes {
          * <P> Type : INTEGER (0/1) </P>
          */
         public static final String PINNED = "pinned";
+
+        /**
+         * 便签标签，空串表示未打标签
+         * <P> Type : TEXT </P>
+         */
+        public static final String TAG = "tag";
     }
 
     public interface DataColumns {
