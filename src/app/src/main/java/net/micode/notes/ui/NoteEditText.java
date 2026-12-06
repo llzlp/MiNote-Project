@@ -100,6 +100,12 @@ public class NoteEditText extends EditText {
     }
 
     @Override
+    public boolean performClick() {
+        // 供无障碍服务感知点击，避免只在 onTouchEvent 里处理手势
+        return super.performClick();
+    }
+
+    @Override
     public boolean onTouchEvent(MotionEvent event) {
         switch (event.getAction()) {
             case MotionEvent.ACTION_DOWN:
