@@ -22,7 +22,8 @@
     <ImageView
         android:id="@+id/widget_bg_image"
         android:layout_width="fill_parent"
-        android:layout_height="fill_parent" />
+        android:layout_height="fill_parent" 
+        android:contentDescription="@string/image_desc" />
     <TextView
         android:id="@+id/widget_text"
         android:layout_width="fill_parent"
