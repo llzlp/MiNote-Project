@@ -506,6 +506,8 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             }
         }
         mWordCount.setText(getString(R.string.word_count_format, charCount, lineCount));
+        // 维护新增：超长便签给出颜色提示
+        applyWordCountLimitStyle(charCount);
     }
 
     /**
@@ -1348,5 +1350,27 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                 values, null, null);
         Toast.makeText(this, R.string.restore_success, Toast.LENGTH_SHORT).show();
         finish();
+    }
+
+    private static final int WORD_COUNT_LIMIT = 500;
+
+    /**
+     * 字数超过上限时把状态栏文字改为警示色，超过越多颜色越深。
+     *
+     * 只提示不拦截：便签是随手记录的工具，强行阻止输入会让用户丢内容，
+     * 因此这里仅做视觉提醒，输入照常进行。
+     */
+    private void applyWordCountLimitStyle(int wordCount) {
+        if (mWordCount == null) {
+            return;
+        }
+        if (wordCount > WORD_COUNT_LIMIT * 2) {
+            mWordCount.setTextColor(0xFFFF3B30);
+        } else if (wordCount > WORD_COUNT_LIMIT) {
+            mWordCount.setTextColor(0xFFFF9500);
+        } else {
+            mWordCount.setTextColor(NightModeHelper.isNightMode(this)
+                    ? NightModeHelper.NIGHT_TEXT_PRIMARY : 0xFF666666);
+        }
     }
 }
