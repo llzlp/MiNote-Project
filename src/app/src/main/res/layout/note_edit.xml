@@ -179,7 +179,7 @@
         android:background="@drawable/note_edit_color_selector_panel"
         android:layout_marginTop="30dip"
         android:layout_marginEnd="8dip"
-        android:layout_gravity="top|right"
+        android:layout_gravity="top|end"
         android:visibility="gone">
 
         <FrameLayout
