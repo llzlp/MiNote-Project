@@ -16,6 +16,7 @@
 
 package net.micode.notes.ui;
 
+import android.net.Uri;
 import net.micode.notes.tool.BackupUtils;
 import android.content.ContentValues;
 import android.database.Cursor;
@@ -684,6 +685,10 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             togglePin();
         } else if (itemId == R.id.menu_export_md) {
             exportMarkdown();
+        } else if (itemId == R.id.menu_export_html) {
+            exportHtml();
+        } else if (itemId == R.id.menu_duplicate) {
+            duplicateNote();
         } else if (itemId == R.id.menu_delete_remind) {
             mWorkingNote.setAlertDate(0, false);
         }
@@ -1065,6 +1070,57 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             Toast.makeText(this, R.string.export_md_failed, Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(this, getString(R.string.export_md_success, path),
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /**
+     * 复制当前便签：新建一条内容相同、同属一个文件夹的便签。
+     *
+     * 之所以分两次插入（先 note 表、再 data 表），是因为表结构本身就是主从关系：
+     * note 表存摘要与元信息，data 表存正文。插入 note 后立刻用返回的 Uri 拿到新 id，
+     * 再据此写 data，这样 snippet 触发器才能把正文摘要回填到列表。
+     * 复制完成后留在原便签，不跳转，避免用户误以为“编辑的是副本”。
+     */
+    private void duplicateNote() {
+        getWorkingText();
+        String content = mWorkingNote.getContent();
+        if (content == null) {
+            content = "";
+        }
+        String snippet = content.replace("\n", " ").trim();
+        if (snippet.length() > 20) {
+            snippet = snippet.substring(0, 20);
+        }
+        ContentValues noteValues = new ContentValues();
+        noteValues.put(Notes.NoteColumns.PARENT_ID, mWorkingNote.getFolderId());
+        noteValues.put(Notes.NoteColumns.TYPE, Notes.TYPE_NOTE);
+        noteValues.put(Notes.NoteColumns.SNIPPET, snippet);
+        noteValues.put(Notes.NoteColumns.BG_COLOR_ID, mWorkingNote.getBgColorId());
+        Uri noteUri = getContentResolver().insert(Notes.CONTENT_NOTE_URI, noteValues);
+        if (noteUri == null) {
+            Toast.makeText(this, R.string.duplicate_failed, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        long newId = ContentUris.parseId(noteUri);
+        ContentValues dataValues = new ContentValues();
+        dataValues.put(Notes.DataColumns.NOTE_ID, newId);
+        dataValues.put(Notes.DataColumns.MIME_TYPE, Notes.TextNote.CONTENT_ITEM_TYPE);
+        dataValues.put(Notes.DataColumns.CONTENT, content);
+        getContentResolver().insert(Notes.CONTENT_DATA_URI, dataValues);
+        Toast.makeText(this, R.string.duplicate_success, Toast.LENGTH_SHORT).show();
+    }
+
+    /**
+     * 把当前便签导出为 HTML 文件，便于直接在浏览器里打开或发给别人看。
+     */
+    private void exportHtml() {
+        getWorkingText();
+        String path = BackupUtils.exportNoteAsHtml(this, mWorkingNote.getContent());
+        if (path == null) {
+            Toast.makeText(this, R.string.export_html_failed, Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, getString(R.string.export_html_success, path),
                     Toast.LENGTH_LONG).show();
         }
     }

@@ -155,4 +155,10 @@
     <string name="export_md_success">已导出到：%1$s</string>
     <string name="export_md_failed">导出失败，请检查存储空间</string>
     <string name="export_md_short">导出 MD</string>
+    <string name="menu_export_html">导出为 HTML</string>
+    <string name="menu_duplicate">复制便签</string>
+    <string name="duplicate_success">已复制一份新便签</string>
+    <string name="duplicate_failed">复制失败</string>
+    <string name="export_html_success">已导出到：%1$s</string>
+    <string name="export_html_failed">导出失败，请检查存储空间</string>
 </resources>

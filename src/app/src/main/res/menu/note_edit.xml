@@ -55,6 +55,14 @@
         android:title="@string/menu_export_md" />
 
     <item
+        android:id="@+id/menu_export_html"
+        android:title="@string/menu_export_html" />
+
+    <item
+        android:id="@+id/menu_duplicate"
+        android:title="@string/menu_duplicate" />
+
+    <item
         android:id="@+id/menu_delete_remind"
         android:title="@string/menu_remove_remind" />
 </menu>

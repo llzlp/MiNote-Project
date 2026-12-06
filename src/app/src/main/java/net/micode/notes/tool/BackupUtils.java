@@ -416,4 +416,105 @@ public class BackupUtils {
         }
         return sb.toString();
     }
+
+    /**
+     * 把一条便签导出为 HTML 文件，返回文件绝对路径；失败返回 null。
+     *
+     * 与 Markdown 导出共用同一套目录约定（应用专属外部目录），
+     * 但 HTML 面向“直接双击在浏览器里看”的场景，因此带上了内联样式，
+     * 不依赖任何外部 css 文件，单独拷走也能正常显示。
+     */
+    public static String exportNoteAsHtml(Context context, String content) {
+        if (TextUtils.isEmpty(content)) {
+            return null;
+        }
+        File dir = new File(context.getExternalFilesDir(null), "export");
+        if (!dir.exists() && !dir.mkdirs()) {
+            Log.e(TAG, "create html dir failed");
+            return null;
+        }
+        String stamp = (String) DateFormat.format("yyyyMMdd_HHmmss", System.currentTimeMillis());
+        File file = new File(dir, "note_" + stamp + ".html");
+        PrintStream out = null;
+        try {
+            out = new PrintStream(new FileOutputStream(file), true, "UTF-8");
+            out.println(buildHtml(content, stamp));
+            return file.getAbsolutePath();
+        } catch (Exception e) {
+            Log.e(TAG, "export html failed", e);
+            return null;
+        } finally {
+            if (out != null) {
+                out.close();
+            }
+        }
+    }
+
+    /**
+     * 由便签正文拼出完整的 HTML 文档。
+     *
+     * 正文先做转义再拼标签：便签里出现 &amp;、&lt; 这类字符时如果不转义，
+     * 浏览器会把它们当成标签解析，轻则显示错乱，重则把后续内容吞掉。
+     */
+    private static String buildHtml(String content, String stamp) {
+        String[] lines = content.split("\n", -1);
+        String title = "未命名便签";
+        for (String line : lines) {
+            String trimmed = line.trim();
+            if (trimmed.length() > 0) {
+                title = trimmed.length() > 20 ? trimmed.substring(0, 20) : trimmed;
+                break;
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n");
+        sb.append("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
+        sb.append("<title>").append(escapeHtml(title)).append("</title>\n");
+        sb.append("<style>body{max-width:720px;margin:40px auto;padding:0 20px;");
+        sb.append("font-family:-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;");
+        sb.append("line-height:1.8;color:#222}h1{font-size:26px}.");
+        sb.append("meta{color:#888;font-size:13px;border-bottom:1px solid #eee;padding-bottom:12px}");
+        sb.append("li{margin:4px 0}</style>\n</head>\n<body>\n");
+        sb.append("<h1>").append(escapeHtml(title)).append("</h1>\n");
+        sb.append("<p class=\"meta\">导出时间：").append(stamp)
+          .append("　来源：小米便签 MiNote（维护版）</p>\n");
+        boolean inList = false;
+        for (String line : lines) {
+            String trimmed = line.trim();
+            if (trimmed.startsWith("[] ") || trimmed.startsWith("[x] ")
+                    || trimmed.startsWith("[X] ")) {
+                if (!inList) {
+                    sb.append("<ul>\n");
+                    inList = true;
+                }
+                boolean done = !trimmed.startsWith("[] ");
+                sb.append("<li>").append(done ? "☑ " : "☐ ")
+                  .append(escapeHtml(trimmed.substring(done ? 4 : 3))).append("</li>\n");
+            } else {
+                if (inList) {
+                    sb.append("</ul>\n");
+                    inList = false;
+                }
+                if (trimmed.length() > 0) {
+                    sb.append("<p>").append(escapeHtml(trimmed)).append("</p>\n");
+                }
+            }
+        }
+        if (inList) {
+            sb.append("</ul>\n");
+        }
+        sb.append("</body>\n</html>\n");
+        return sb.toString();
+    }
+
+    /**
+     * HTML 转义。只处理会引起标签/实体歧义的四个字符，其余字符原样输出。
+     */
+    private static String escapeHtml(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text.replace("&", "&amp;").replace("<", "&lt;")
+                .replace(">", "&gt;").replace("\"", "&quot;");
+    }
 }
