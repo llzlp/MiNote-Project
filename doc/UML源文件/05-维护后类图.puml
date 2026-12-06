@@ -1,0 +1,57 @@
+@startuml 维护后类图
+skinparam defaultFontName Microsoft YaHei
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor White
+  BorderColor Black
+}
+skinparam class<<新增类>> {
+  BackgroundColor #C8E6C9
+}
+skinparam class<<修改类>> {
+  BackgroundColor #FFE0B2
+}
+
+package "net.micode.notes.tool" {
+  class "NightModeHelper" as NMH <<新增类>> {
+    + isNightMode(Context) : boolean
+    + setNightMode(Context, boolean)
+    + applyNightMode(View)
+  }
+  class ResourceParser
+}
+
+package "net.micode.notes.ui" {
+  class "NoteEditActivity" as NEA <<修改类>> {
+    + updateWordCount(CharSequence)
+    + insertTimestamp()
+  }
+  class "NotesListActivity" as NLA <<修改类>> {
+    + applyNightModeIfEnabled()
+  }
+  class "NotesPreferenceActivity" as NPA <<修改类>> {
+    + onCreate(Bundle)
+  }
+}
+
+package "res 资源文件" {
+  class "note_edit.xml" as L1 <<修改类>>
+  class "preferences.xml" as L2 <<修改类>>
+  class "strings.xml" as L3 <<修改类>>
+}
+
+NEA --> NMH : 应用深色配色
+NLA --> NMH : 应用深色配色
+NPA ..> NMH : 写入开关状态
+NEA --> L1 : 新增底部状态栏
+NPA --> L2 : 新增夜间模式开关
+NEA ..> L3 : 新增文案
+NLA ..> L3 : 新增文案
+NMH --> ResourceParser : 复用颜色体系
+
+note bottom
+绿色 = 维护新增的类
+橙色 = 维护修改的类
+白色 = 原有未改动的类
+end note
+@enduml

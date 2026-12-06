@@ -1,0 +1,57 @@
+@startuml 用例图
+skinparam defaultFontName Microsoft YaHei
+skinparam packageStyle rectangle
+left to right direction
+
+actor "便签用户" as User
+actor "系统（闹钟/桌面）" as Sys
+
+rectangle "小米便签 MiNote" {
+  usecase "浏览便签列表" as UC1
+  usecase "新建便签" as UC2
+  usecase "编辑便签内容" as UC3
+  usecase "设置便签背景色" as UC4
+  usecase "调整字号" as UC5
+  usecase "切换清单模式" as UC6
+  usecase "搜索便签" as UC7
+  usecase "删除便签(批量)" as UC8
+  usecase "新建/重命名文件夹" as UC9
+  usecase "便签移动至文件夹" as UC10
+  usecase "设置时间提醒" as UC11
+  usecase "导出便签为文本" as UC12
+  usecase "分享便签" as UC13
+  usecase "发送便签到桌面" as UC14
+  usecase "桌面小部件展示" as UC15
+  usecase "账号同步(Google Tasks)" as UC16
+  usecase "字数统计" as UC17
+  usecase "插入当前时间" as UC18
+  usecase "夜间模式" as UC19
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+User --> UC9
+User --> UC10
+User --> UC11
+User --> UC12
+User --> UC13
+User --> UC14
+User --> UC17
+User --> UC18
+User --> UC19
+
+Sys --> UC15
+Sys --> UC11
+Sys --> UC16
+
+UC3 ..> UC17 : <<include>>
+UC3 ..> UC18 : <<include>>
+UC1 ..> UC19 : <<extend>>
+UC3 ..> UC19 : <<extend>>
+@enduml
