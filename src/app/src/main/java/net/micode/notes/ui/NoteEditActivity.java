@@ -16,6 +16,8 @@
 
 package net.micode.notes.ui;
 
+import android.content.ContentValues;
+import android.database.Cursor;
 import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.AlertDialog;
@@ -166,6 +168,18 @@ public class NoteEditActivity extends Activity implements OnClickListener,
 
     /** 维护新增：编辑页底部状态栏中展示字数统计的控件 */
     private TextView mWordCount;
+
+    /**
+     * 当前便签的置顶状态。
+     *
+     * 置顶只影响列表排序、不影响正文，因此不需要经过 WorkingNote 的保存流程；
+     * 打开菜单时读一次库，切换后同步更新内存值，避免菜单标题与数据库不一致。
+     */
+    private boolean mPinned;
+
+    private static final String[] PINNED_PROJECTION = new String[] {
+            Notes.NoteColumns.PINNED
+    };
 
     /** 维护新增：插入时间所使用的格式，精确到分钟，符合用户快速记录时间点的习惯 */
     private static final String TIME_STAMP_PATTERN = "yyyy-MM-dd HH:mm";
@@ -616,6 +630,12 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         } else {
             menu.findItem(R.id.menu_delete_remind).setVisible(false);
         }
+        // 通话记录类型的便签没有置顶项，findItem 可能为空，必须先判空
+        MenuItem pinItem = menu.findItem(R.id.menu_pin);
+        if (pinItem != null) {
+            refreshPinnedState();
+            pinItem.setTitle(mPinned ? R.string.menu_unpin : R.string.menu_pin);
+        }
         return true;
     }
 
@@ -656,6 +676,8 @@ public class NoteEditActivity extends Activity implements OnClickListener,
      * 弹出日期时间选择框设置提醒；提醒时间由 AlarmManager 在保存时注册，页面本身不持有定时器。
      */
             setReminder();
+        } else if (itemId == R.id.menu_pin) {
+            togglePin();
         } else if (itemId == R.id.menu_delete_remind) {
             mWorkingNote.setAlertDate(0, false);
         }
@@ -978,5 +1000,49 @@ public class NoteEditActivity extends Activity implements OnClickListener,
 
     private void showToast(int resId, int duration) {
         Toast.makeText(this, resId, duration).show();
+    }
+
+    /**
+     * 从数据库读取当前便签的置顶标记。
+     *
+     * 只投影 pinned 一列，避免为了一个布尔值把整条便签（含 snippet）重新读一遍。
+     */
+    private void refreshPinnedState() {
+        if (mWorkingNote == null || mWorkingNote.getNoteId() <= 0) {
+            return;
+        }
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(
+                    ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, mWorkingNote.getNoteId()),
+                    PINNED_PROJECTION, null, null, null);
+            mPinned = cursor != null && cursor.moveToFirst() && cursor.getInt(0) == 1;
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+    }
+
+    /**
+     * 切换置顶状态并立即写入数据库。
+     *
+     * 这里刻意不调用 saveNote()：置顶不是便签内容的一部分，
+     * 走完整保存流程会顺带刷新 snippet 与 widget，属于无谓开销。
+     * 写库后调用 invalidateOptionsMenu()，让菜单标题在下一次展开时立即刷新。
+     */
+    private void togglePin() {
+        if (mWorkingNote == null || mWorkingNote.getNoteId() <= 0) {
+            return;
+        }
+        mPinned = !mPinned;
+        ContentValues values = new ContentValues();
+        values.put(Notes.NoteColumns.PINNED, mPinned ? 1 : 0);
+        getContentResolver().update(
+                ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, mWorkingNote.getNoteId()),
+                values, null, null);
+        Toast.makeText(this, mPinned ? R.string.pin_toast_pinned : R.string.pin_toast_unpinned,
+                Toast.LENGTH_SHORT).show();
+        invalidateOptionsMenu();
     }
 }

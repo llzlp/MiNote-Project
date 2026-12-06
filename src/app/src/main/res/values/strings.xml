@@ -146,4 +146,8 @@
     <string name="preferences_night_mode_summary">开启后便签列表与编辑界面使用深色配色</string>
     <string name="menu_night_mode">夜间模式</string>
 
+    <string name="menu_pin">置顶便签</string>
+    <string name="menu_unpin">取消置顶</string>
+    <string name="pin_toast_pinned">已置顶，将显示在列表最前</string>
+    <string name="pin_toast_unpinned">已取消置顶</string>
 </resources>

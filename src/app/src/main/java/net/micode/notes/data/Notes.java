@@ -174,6 +174,12 @@ public class Notes {
          * <P> Type : INTEGER (long) </P>
          */
         public static final String VERSION = "version";
+
+        /**
+         * 置顶标记，0 表示普通便签，1 表示置顶便签
+         * <P> Type : INTEGER (0/1) </P>
+         */
+        public static final String PINNED = "pinned";
     }
 
     public interface DataColumns {
