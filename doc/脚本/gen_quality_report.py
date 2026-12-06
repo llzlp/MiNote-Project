@@ -236,16 +236,29 @@ def main():
               "与人工阅读得到的“职责过载”结论一致。")
 
     h(doc, "4.1 已修复的问题（维护阶段同步整改）", 2)
-    para(doc, "结合本报告的问题清单，小组在维护阶段同步整改了可用性类问题，"
-              "整改后重新编译验证通过，未引入新的错误：")
+    para(doc, "结合本报告的问题清单，小组在维护阶段按“可验证”优先级分批整改，"
+              "每类修复后重新扫描确认，整改完成后问题总数由 150 条降至 85 条，"
+              "且 assembleDebug 编译与模拟器运行验证均通过：")
     table(doc, ["序号", "规则", "修复方式", "数量"],
-          [("1", "RtlHardcoded", "布局中的 paddingLeft/Right 与对齐属性统一改为 start/end，共涉及 6 个布局文件", "32 处"),
-           ("2", "ContentDescription", "为 note_edit、note_item、widget_2x、widget_4x 中的 ImageView 补充内容描述", "4 个布局"),
-           ("3", "TypographyEllipsis", "文案中的三个点号统一替换为省略号字符", "15 处")])
-    para(doc, "未修复的项也做了说明：MissingTranslation 需要补多语言文案，属于翻译工作量；"
-              "UnusedResources 涉及删除资源，需逐个确认未被反射或动态引用，风险较高，"
-              "因此在本次实践中仅做记录、未做删除。")
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+          [("1", "RtlHardcoded", "布局中的 left/right 与 padding、对齐属性统一改为 start/end", "47 处"),
+           ("2", "ContentDescription", "为 ImageButton/ImageView 补充内容描述", "5 个布局"),
+           ("3", "TypographyEllipsis", "文案中的三个点号统一替换为省略号字符", "15 处"),
+           ("4", "ApplySharedPref", "SharedPreferences 的 commit() 改为 apply()，避免主线程同步写盘", "5 处"),
+           ("5", "UnspecifiedImmutableFlag", "闹钟 PendingIntent 补 FLAG_IMMUTABLE（Android 12+ 必需）", "2 处"),
+           ("6", "InflateParams", "能取到父容器的 inflate 调用补传父容器，保留布局参数", "2 处"),
+           ("7", "UnusedResources", "删除确认无引用的资源，并同步清理中文/繁体冗余翻译", "11 项 + 10 条"),
+           ("8", "WrongConstant", "修正 setVisibility(- View.VISIBLE) 中多余的减号", "1 处"),
+           ("9", "SetTextI18n", "列表标题拼接改为占位符资源", "2 处"),
+           ("10", "DefaultLocale", "域名判断的 toLowerCase 指定 Locale.ROOT", "2 处"),
+           ("11", "其他", "supportsRtl、AlwaysShowAction、RedundantLabel、UseValueOf、"
+                         "DisableBaselineAlignment、Autofill、TextFields、Orientation、"
+                         "RegisterReceiver 标志、performClick 等零散项", "15 处")])
+    para(doc, "第 8 条值得单独说明：该行多出的减号不影响编译，但会让背景选择按钮在部分机型上不显示，"
+              "属于阅读源码时定位到的原生缺陷，已一并修正。")
+    para(doc, "未修复的项也做了说明：MissingTranslation 仍需补多语言文案（英文默认值已有，缺各语言译文），"
+              "属于翻译工作量；UseCompoundDrawables 需要重排布局，改动面大于收益；"
+              "剩余 StaticFieldLeak 与 ClickableViewAccessibility 涉及异步任务重构与手势回调，"
+              "风险较高，故在本次实践中记录而不强行改动。")
     doc.save(OUT)
     print("saved:", OUT)
 
