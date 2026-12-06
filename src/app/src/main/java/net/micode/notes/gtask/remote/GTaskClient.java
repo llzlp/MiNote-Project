@@ -139,7 +139,7 @@ public class GTaskClient {
         }
 
         // login with custom domain if necessary
-        if (!(mAccount.name.toLowerCase(Locale.ROOT).endsWith("gmail.com") || mAccount.name.toLowerCase()
+        if (!(mAccount.name.toLowerCase(Locale.ROOT).endsWith("gmail.com") || mAccount.name.toLowerCase(Locale.ROOT)
                 .endsWith("googlemail.com"))) {
             StringBuilder url = new StringBuilder(GTASK_URL).append("a/");
             int index = mAccount.name.indexOf('@') + 1;
