@@ -29,6 +29,14 @@ import net.micode.notes.data.Notes;
 import net.micode.notes.data.Notes.NoteColumns;
 
 
+/**
+ * 文件夹选择列表的适配器。
+ *
+ * 职责：在"移动便签到文件夹"对话框中列出所有文件夹，供用户选择目标位置。
+ *
+ * 设计意图：与 NotesListAdapter 分开，是因为这里只需要"名字 + id"两个字段，
+ * 单独写一个轻量适配器比给主适配器加分支更清晰。
+ */
 public class FoldersListAdapter extends CursorAdapter {
     public static final String [] PROJECTION = {
         NoteColumns.ID,

@@ -78,6 +78,16 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 
+/**
+ * 便签编辑界面。
+ *
+ * 职责：承载单个便签的查看与编辑，包括正文输入、背景色切换、字号切换、清单模式、
+ * 时间提醒设置、分享、发送到桌面等；退出时把修改写回数据库并刷新桌面小部件。
+ *
+ * 设计意图：以 WorkingNote 作为"编辑期的工作副本"，界面只操作这份副本，真正落库
+ * 发生在 onPause/saveNote，这样既支持连续编辑又不频繁写库；界面的各种设置
+ * （底色、字号、清单模式）都通过监听回调即时反映到 UI，而不必重建 Activity。
+ */
 public class NoteEditActivity extends Activity implements OnClickListener,
         NoteSettingChangedListener, OnTextViewChangeListener {
     private class HeadViewHolder {
@@ -170,6 +180,9 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         }
 
         public void onTextChanged(CharSequence s, int start, int before, int count) {
+    /**
+     * 维护新增：刷新底部状态栏的字数/行数显示。字数口径忽略空格与换行，更贴近中文用户对"字数"的理解。
+     */
             updateWordCount(s);
         }
 
@@ -178,6 +191,9 @@ public class NoteEditActivity extends Activity implements OnClickListener,
     };
 
     @Override
+    /**
+     * 加载便签数据并初始化界面；先根据 Intent 判断是新建还是打开已有便签，失败则直接结束页面。
+     */
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         this.setContentView(R.layout.note_edit);
@@ -186,6 +202,9 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             finish();
             return;
         }
+    /**
+     * 集中查找并缓存界面控件、恢复字号偏好、注册监听；把控件初始化收敛到一处，便于维护时定位。
+     */
         initResources();
 
         // 维护新增：编辑页同样遵循夜间模式开关
@@ -361,6 +380,9 @@ public class NoteEditActivity extends Activity implements OnClickListener,
          * is no id which is equivalent to create new note
          */
         if (!mWorkingNote.existInDatabase()) {
+    /**
+     * 把编辑结果写回数据库；内容为空时按空便签处理，避免留下空记录。
+     */
             saveNote();
         }
         outState.putLong(Intent.EXTRA_UID, mWorkingNote.getNoteId());
@@ -630,6 +652,9 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         } else if (itemId == R.id.menu_send_to_desktop) {
             sendToDesktop();
         } else if (itemId == R.id.menu_alert) {
+    /**
+     * 弹出日期时间选择框设置提醒；提醒时间由 AlarmManager 在保存时注册，页面本身不持有定时器。
+     */
             setReminder();
         } else if (itemId == R.id.menu_delete_remind) {
             mWorkingNote.setAlertDate(0, false);

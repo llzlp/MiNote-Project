@@ -30,6 +30,15 @@ import net.micode.notes.tool.DataUtils;
 import net.micode.notes.tool.ResourceParser.NoteItemBgResources;
 
 
+/**
+ * 便签列表项视图容器。
+ *
+ * 职责：持有一条便签/文件夹的显示控件引用，负责把 NoteItemData 上的时间、摘要、
+ * 提醒图标、多选状态渲染到界面上。
+ *
+ * 设计意图：把 findViewById 的查找结果缓存到视图对象自身，列表滚动时不再重复查找
+ * 控件，这是 ListView 场景下的标准做法。
+ */
 public class NotesListItem extends LinearLayout {
     private ImageView mAlert;
     private TextView mTitle;
