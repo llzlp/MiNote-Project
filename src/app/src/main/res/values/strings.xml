@@ -166,4 +166,5 @@
     <string name="date_inserted">已插入 %1$s</string>
     <string name="image_desc">图片</string>
     <string name="format_call_record_folder">%1$s%2$s</string>
+    <string name="format_folder_title">%1$s %2$s</string>
 </resources>
