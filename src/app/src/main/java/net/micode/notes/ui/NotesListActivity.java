@@ -235,7 +235,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                     ResourceParser.RED);
             note.setWorkingText(sb.toString());
             if (note.saveNote()) {
-                sp.edit().putBoolean(PREFERENCE_ADD_INTRODUCTION, true).commit();
+                sp.edit().putBoolean(PREFERENCE_ADD_INTRODUCTION, true).apply();
             } else {
                 Log.e(TAG, "Save introduction note error");
                 return;
