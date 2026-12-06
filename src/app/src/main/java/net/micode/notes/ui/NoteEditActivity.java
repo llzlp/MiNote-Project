@@ -16,6 +16,7 @@
 
 package net.micode.notes.ui;
 
+import net.micode.notes.tool.SystemDarkModeUtils;
 import android.net.Uri;
 import net.micode.notes.tool.BackupUtils;
 import android.content.ContentValues;
@@ -224,7 +225,8 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         initResources();
 
         // 维护新增：编辑页同样遵循夜间模式开关
-        if (NightModeHelper.isNightMode(this)) {
+        // 维护新增：系统切到深色模式时自动套用深色配色，用户手动开关优先级更高
+        if (SystemDarkModeUtils.shouldApplyNightMode(this)) {
             NightModeHelper.applyNightMode(getWindow().getDecorView());
             mNoteEditor.setTextColor(NightModeHelper.NIGHT_TEXT_PRIMARY);
         }
