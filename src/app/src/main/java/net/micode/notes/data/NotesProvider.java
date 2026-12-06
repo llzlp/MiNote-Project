@@ -35,6 +35,16 @@ import net.micode.notes.data.Notes.NoteColumns;
 import net.micode.notes.data.NotesDatabaseHelper.TABLE;
 
 
+/**
+ * 便签的 ContentProvider 实现。
+ *
+ * 职责：向界面层暴露便签与文件夹的增删改查能力，按 Uri 区分单条/列表/文件夹/搜索等
+ * 访问方式；写入时补全修改时间、同步版本号等系统字段。
+ *
+ * 设计意图：用 ContentProvider 而不是直接暴露 SQLiteDatabase，一是把数据访问收敛到
+ * 一个进程边界的统一入口，二是天然支持与桌面小部件、其它进程共享数据，三是让界面层
+ * 可以用 CursorAdapter 直接绑定，无需自己管理游标生命周期。
+ */
 public class NotesProvider extends ContentProvider {
     private static final UriMatcher mMatcher;
 
@@ -80,12 +90,18 @@ public class NotesProvider extends ContentProvider {
         + " AND " + NoteColumns.TYPE + "=" + Notes.TYPE_NOTE;
 
     @Override
+    /**
+     * Provider 创建时只初始化数据库帮助类，真正的建表动作延迟到第一次访问数据库时执行。
+     */
     public boolean onCreate() {
         mHelper = NotesDatabaseHelper.getInstance(getContext());
         return true;
     }
 
     @Override
+    /**
+     * 按 Uri 类型分派查询：单条、文件夹下便签、搜索结果等，最终统一返回带通知 Uri 的 Cursor。
+     */
     public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs,
             String sortOrder) {
         Cursor c = null;
@@ -148,6 +164,9 @@ public class NotesProvider extends ContentProvider {
     }
 
     @Override
+    /**
+     * 插入便签或文件夹；插入前补全修改时间与同步版本号，保证列表排序与同步逻辑可用。
+     */
     public Uri insert(Uri uri, ContentValues values) {
         SQLiteDatabase db = mHelper.getWritableDatabase();
         long dataId = 0, noteId = 0, insertedId = 0;
@@ -182,6 +201,9 @@ public class NotesProvider extends ContentProvider {
     }
 
     @Override
+    /**
+     * 删除便签；删除文件夹时级联删除其下便签，保证不留下孤儿数据。
+     */
     public int delete(Uri uri, String selection, String[] selectionArgs) {
         int count = 0;
         String id = null;
@@ -228,6 +250,9 @@ public class NotesProvider extends ContentProvider {
     }
 
     @Override
+    /**
+     * 更新便签；若更新的是正文，则同步维护摘要字段，避免列表与正文不一致。
+     */
     public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
         int count = 0;
         String id = null;

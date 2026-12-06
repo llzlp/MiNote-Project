@@ -36,6 +36,14 @@ import java.io.IOException;
 import java.io.PrintStream;
 
 
+/**
+ * 便签的备份与导出。
+ *
+ * 职责：把便签内容按文件夹结构导出为文本文件，写入外部存储，并在完成后给出提示。
+ *
+ * 设计意图：导出过程与界面解耦，采用回调通知进度；对存储不可用、目录创建失败等
+ * 异常情况逐层兜底，保证导出失败时不会导致应用崩溃。
+ */
 public class BackupUtils {
     private static final String TAG = "BackupUtils";
     // Singleton stuff

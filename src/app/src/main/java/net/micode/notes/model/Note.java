@@ -34,6 +34,15 @@ import net.micode.notes.data.Notes.TextNote;
 import java.util.ArrayList;
 
 
+/**
+ * 便签实体的轻量模型。
+ *
+ * 职责：保存一条便签在内存中的属性（id、父母文件夹、摘要、修改时间、背景色、提醒时间、
+ * 小部件类型、同步版本号），并提供读写访问器。
+ *
+ * 设计意图：让 WorkingNote 只关心"编辑行为"，把纯数据字段下沉到 Note，两者职责分离；
+ * 字段全部为原始类型，不持有 Context，便于单元测试与跨线程传递。
+ */
 public class Note {
     private ContentValues mNoteDiffValues;
     private NoteData mNoteData;

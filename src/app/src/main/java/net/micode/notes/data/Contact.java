@@ -25,6 +25,13 @@ import android.util.Log;
 
 import java.util.HashMap;
 
+/**
+ * 联系人信息查询工具。
+ *
+ * 职责：根据电话号码查询联系人姓名，用于通话记录便签的标题展示。
+ *
+ * 设计意图：查询失败时回退为号码本身，保证没有联系人权限或查不到人时界面依然可用。
+ */
 public class Contact {
     private static HashMap<String, String> sContactCache;
     private static final String TAG = "Contact";
