@@ -35,6 +35,14 @@ import java.util.ArrayList;
 import java.util.HashSet;
 
 
+/**
+ * 数据层的通用操作封装。
+ *
+ * 职责：提供批量删除便签、按文件夹统计、读取便签内容等跨界面复用的数据操作。
+ *
+ * 设计意图：把"一次操作多条记录"的批量逻辑从界面中抽出来，内部用事务保证一致性，
+ * 避免界面代码里出现大段 ContentResolver 调用。
+ */
 public class DataUtils {
     public static final String TAG = "DataUtils";
     public static boolean batchDeleteNotes(ContentResolver resolver, HashSet<Long> ids) {

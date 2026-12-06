@@ -16,6 +16,14 @@
 
 package net.micode.notes.tool;
 
+/**
+ * Google Tasks 同步使用的 JSON 字段名常量。
+ *
+ * 职责：集中定义同步协议中用到的键名（如 uuid、title、notes、completed）。
+ *
+ * 设计意图：把协议字段名收敛到常量类，避免拼写错误散落在各处；该模块属于历史功能，
+ * 保留是为了兼容旧数据与保证工程可编译。
+ */
 public class GTaskStringUtils {
 
     public final static String GTASK_JSON_ACTION_ID = "action_id";

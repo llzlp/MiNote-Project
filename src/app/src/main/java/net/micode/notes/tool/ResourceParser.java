@@ -22,6 +22,15 @@ import android.preference.PreferenceManager;
 import net.micode.notes.R;
 import net.micode.notes.ui.NotesPreferenceActivity;
 
+/**
+ * 背景色与字号的资源解析器。
+ *
+ * 职责：把数据库中保存的"逻辑编号"（如 BG_YELLOW、TEXT_LARGE）映射到实际的资源 id
+ * （颜色、字体大小），并向界面提供可选背景色/字号的集合。
+ *
+ * 设计意图：数据库里只存逻辑编号而不存资源 id，资源调整时不必迁移数据；同时避免
+ * "资源 id 大于资源总数"这种历史 bug（见 NoteEditActivity 中的防御代码）。
+ */
 public class ResourceParser {
 
     public static final int YELLOW           = 0;

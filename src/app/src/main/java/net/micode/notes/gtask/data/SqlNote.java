@@ -38,6 +38,15 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 
+/**
+ * 同步过程中便签的服务端映射对象。
+ *
+ * 职责：把本地便签转换成可提交给 Google Tasks 的结构，以及把服务端返回的数据还原为
+ * 本地便签字段。
+ *
+ * 设计意图：作为本地模型与远端协议之间的转换层，避免让 Note/WorkingNote 直接依赖网络
+ * 协议细节；转换逻辑集中后，协议调整只需要改这一处。
+ */
 public class SqlNote {
     private static final String TAG = SqlNote.class.getSimpleName();
 

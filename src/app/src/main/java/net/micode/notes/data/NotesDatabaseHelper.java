@@ -27,6 +27,15 @@ import net.micode.notes.data.Notes.DataConstants;
 import net.micode.notes.data.Notes.NoteColumns;
 
 
+/**
+ * SQLite 数据库的创建与升级。
+ *
+ * 职责：定义 note 与 data 两张表的建表语句、索引，处理版本升级时的表结构调整，
+ * 并提供单例式的数据库访问入口。
+ *
+ * 设计意图：把 DDL 与"升级迁移"逻辑集中管理，避免各处自己 openDatabase；升级时用
+ * ALTER TABLE 保留用户已有便签，而不是删表重建，这是数据类应用的基本要求。
+ */
 public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "note.db";
 
@@ -295,12 +304,18 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     }
 
     @Override
+    /**
+     * 首次创建数据库时建表并建索引，索引用于加速"按文件夹查便签"这一最常用查询。
+     */
     public void onCreate(SQLiteDatabase db) {
         createNoteTable(db);
         createDataTable(db);
     }
 
     @Override
+    /**
+     * 版本升级时逐版本迁移表结构，保留用户已有便签，而不是删表重建。
+     */
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         boolean reCreateTriggers = false;
         boolean skipV2 = false;

@@ -32,6 +32,16 @@ import net.micode.notes.data.Notes.TextNote;
 import net.micode.notes.tool.ResourceParser.NoteBgResources;
 
 
+/**
+ * 编辑期的便签工作副本。
+ *
+ * 职责：封装一条便签在编辑过程中的全部状态与操作，包括加载、保存、清空、设置背景色、
+ * 设置提醒、切换清单模式、维护内容与摘要的一致性，以及通知注册的监听者。
+ *
+ * 设计意图：把"编辑期状态机"独立出来，Activity 只负责界面；保存时机由界面统一触发，
+ * 既保证用户输入不丢，又避免每次按键都写库；监听者机制让同一份数据可以同时驱动
+ * 编辑界面和桌面小部件的刷新。
+ */
 public class WorkingNote {
     // Note for the working note
     private Note mNote;
@@ -121,6 +131,9 @@ public class WorkingNote {
         mFolderId = folderId;
         mIsDeleted = false;
         mNote = new Note();
+    /**
+     * 从数据库加载指定便签构造工作副本；加载失败返回 null，由调用方决定如何提示。
+     */
         loadNote();
     }
 
@@ -174,6 +187,9 @@ public class WorkingNote {
         }
     }
 
+    /**
+     * 创建一个尚未落库的空便签工作副本，供编辑页新建便签时使用。
+     */
     public static WorkingNote createEmptyNote(Context context, long folderId, int widgetId,
             int widgetType, int defaultBgColorId) {
         WorkingNote note = new WorkingNote(context, folderId);
@@ -187,6 +203,9 @@ public class WorkingNote {
         return new WorkingNote(context, id, 0);
     }
 
+    /**
+     * 把工作副本写回数据库并通知监听者刷新；返回值表示是否真的产生了修改，避免无谓写库。
+     */
     public synchronized boolean saveNote() {
         if (isWorthSaving()) {
             if (!existInDatabase()) {
@@ -247,6 +266,9 @@ public class WorkingNote {
         }
     }
 
+    /**
+     * 设置背景色并通知监听者；颜色只存逻辑编号，具体资源由 ResourceParser 解析。
+     */
     public void setBgColorId(int id) {
         if (id != mBgColorId) {
             mBgColorId = id;
