@@ -135,7 +135,6 @@
     <!-- 维护新增：夜间模式 -->
     <string name="preferences_night_mode_title">夜间模式</string>
     <string name="preferences_night_mode_summary">开启后便签列表与编辑界面使用深色配色</string>
-    <string name="menu_night_mode">夜间模式</string>
 
     <string name="menu_pin">置顶便签</string>
     <string name="menu_unpin">取消置顶</string>
