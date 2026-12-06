@@ -347,6 +347,73 @@ public class BackupUtils {
 
         return null;
     }
+
+    /**
+     * 把一条便签导出为 Markdown 文件，返回文件绝对路径；失败返回 null。
+     *
+     * 维护新增：原项目只能导出为纯文本，粘到博客或文档里要手工加标题和引用块；
+     * 这里直接生成带标题、元信息和分隔线的 Markdown，清单项转成 - [ ] / - [x] 语法。
+     * 文件写到应用专属外部目录，避免申请存储权限，卸载应用即清理。
+     */
+    public static String exportNoteAsMarkdown(Context context, String content) {
+        if (TextUtils.isEmpty(content)) {
+            return null;
+        }
+        File dir = new File(context.getExternalFilesDir(null), "export");
+        if (!dir.exists() && !dir.mkdirs()) {
+            Log.e(TAG, "create markdown dir failed");
+            return null;
+        }
+        String stamp = (String) DateFormat.format("yyyyMMdd_HHmmss", System.currentTimeMillis());
+        File file = new File(dir, "note_" + stamp + ".md");
+        PrintStream out = null;
+        try {
+            out = new PrintStream(new FileOutputStream(file), true, "UTF-8");
+            out.println(buildMarkdown(content, stamp));
+            return file.getAbsolutePath();
+        } catch (Exception e) {
+            Log.e(TAG, "export markdown failed", e);
+            return null;
+        } finally {
+            if (out != null) {
+                out.close();
+            }
+        }
+    }
+
+    /**
+     * 由便签正文拼出 Markdown 文本。
+     *
+     * 标题取正文第一段非空文字的前 20 个字符：便签本身没有独立标题字段，
+     * 直接截断正文比生成“未命名便签”更符合用户预期。
+     */
+    private static String buildMarkdown(String content, String stamp) {
+        String[] lines = content.split("\n", -1);
+        String title = "未命名便签";
+        for (String line : lines) {
+            String trimmed = line.trim();
+            if (trimmed.length() > 0) {
+                title = trimmed.length() > 20 ? trimmed.substring(0, 20) : trimmed;
+                break;
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ").append(title).append("\n\n");
+        sb.append("> 导出时间：").append(stamp).append("\n");
+        sb.append("> 来源：小米便签 MiNote（维护版）\n\n");
+        sb.append("---\n\n");
+        for (String line : lines) {
+            if (line.startsWith("[] ")) {
+                sb.append("- [ ] ").append(line.substring(3));
+            } else if (line.startsWith("[x] ") || line.startsWith("[X] ")) {
+                sb.append("- [x] ").append(line.substring(4));
+            } else if (line.startsWith("- ")) {
+                sb.append(line);
+            } else {
+                sb.append(line);
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
 }
-
-

@@ -51,6 +51,10 @@
         android:title="@string/menu_pin" />
 
     <item
+        android:id="@+id/menu_export_md"
+        android:title="@string/menu_export_md" />
+
+    <item
         android:id="@+id/menu_delete_remind"
         android:title="@string/menu_remove_remind" />
 </menu>

@@ -16,6 +16,7 @@
 
 package net.micode.notes.ui;
 
+import net.micode.notes.tool.BackupUtils;
 import android.content.ContentValues;
 import android.database.Cursor;
 import android.app.Activity;
@@ -678,6 +679,8 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             setReminder();
         } else if (itemId == R.id.menu_pin) {
             togglePin();
+        } else if (itemId == R.id.menu_export_md) {
+            exportMarkdown();
         } else if (itemId == R.id.menu_delete_remind) {
             mWorkingNote.setAlertDate(0, false);
         }
@@ -1044,5 +1047,22 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         Toast.makeText(this, mPinned ? R.string.pin_toast_pinned : R.string.pin_toast_unpinned,
                 Toast.LENGTH_SHORT).show();
         invalidateOptionsMenu();
+    }
+
+    /**
+     * 把当前便签导出为 Markdown 文件。
+     *
+     * 导出前先 getWorkingText()，保证用户在输入框里尚未失焦的内容也能落进文件，
+     * 这是原项目分享功能踩过的坑：直接取 mWorkingNote.getContent() 会丢掉最后一次输入。
+     */
+    private void exportMarkdown() {
+        getWorkingText();
+        String path = BackupUtils.exportNoteAsMarkdown(this, mWorkingNote.getContent());
+        if (path == null) {
+            Toast.makeText(this, R.string.export_md_failed, Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, getString(R.string.export_md_success, path),
+                    Toast.LENGTH_LONG).show();
+        }
     }
 }

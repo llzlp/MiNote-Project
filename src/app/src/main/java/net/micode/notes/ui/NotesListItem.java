@@ -104,6 +104,15 @@ public class NotesListItem extends LinearLayout {
             }
         }
         mTime.setText(DateUtils.getRelativeTimeSpanString(data.getModifiedDate()));
+        // 维护新增：普通便签在时间前追加字数，便于快速判断篇幅；
+        // 文件夹与通话记录便签没有正文字数概念，保持原样。
+        if (data.getType() == Notes.TYPE_NOTE && !data.isCallRecord()) {
+            int wordCount = countWords(data.getSnippet());
+            if (wordCount > 0) {
+                mTime.setText(context.getString(R.string.list_time_with_count,
+                        DateUtils.getRelativeTimeSpanString(data.getModifiedDate()), wordCount));
+            }
+        }
 
         setBackground(data);
     }
@@ -127,5 +136,24 @@ public class NotesListItem extends LinearLayout {
 
     public NoteItemData getItemData() {
         return mItemData;
+    }
+
+    /**
+     * 统计便签摘要中的有效字数（忽略空白字符）。
+     *
+     * 列表只拿到 snippet，拿不到完整正文，所以在列表上用摘要字数作为篇幅提示，
+     * 与编辑页的精确统计口径保持一致：空格、换行、制表符都不计数。
+     */
+    private static int countWords(String text) {
+        if (text == null) {
+            return 0;
+        }
+        int count = 0;
+        for (int i = 0; i < text.length(); i++) {
+            if (!Character.isWhitespace(text.charAt(i))) {
+                count++;
+            }
+        }
+        return count;
     }
 }

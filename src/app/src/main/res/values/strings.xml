@@ -150,4 +150,8 @@
     <string name="menu_unpin">取消置顶</string>
     <string name="pin_toast_pinned">已置顶，将显示在列表最前</string>
     <string name="pin_toast_unpinned">已取消置顶</string>
+    <string name="list_time_with_count">%1$s · %2$d 字</string>
+    <string name="menu_export_md">导出为 Markdown</string>
+    <string name="export_md_success">已导出到：%1$s</string>
+    <string name="export_md_failed">导出失败，请检查存储空间</string>
 </resources>
