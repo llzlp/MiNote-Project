@@ -24,7 +24,6 @@
     <string name="widget_under_visit_mode">訪客模式下，便籤內容不可見</string>
     <string name="notelist_string_info">...</string>
     <string name="notelist_menu_new">新建便簽</string>
-    <string name="delete_remind_time_message">成功刪除提醒</string>
     <string name="set_remind_time_message">創建提醒</string>
     <string name="note_alert_expired">已過期</string>
     <string name="format_date_ymd">yyyyMMdd</string>
