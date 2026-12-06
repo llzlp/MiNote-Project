@@ -24,7 +24,6 @@
     <string name="widget_under_visit_mode">访客模式下，便签内容不可见</string>
     <string name="notelist_string_info">...</string>
     <string name="notelist_menu_new">新建便签</string>
-    <string name="set_remind_time_message">创建提醒</string>
     <string name="note_alert_expired">已过期</string>
     <string name="format_date_ymd">yyyyMMdd</string>
     <string name="format_datetime_mdhm">MM月dd日 kk:mm</string>
