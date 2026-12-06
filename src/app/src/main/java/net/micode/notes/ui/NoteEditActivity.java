@@ -689,6 +689,8 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             exportHtml();
         } else if (itemId == R.id.menu_duplicate) {
             duplicateNote();
+        } else if (itemId == R.id.menu_note_info) {
+            showNoteInfo();
         } else if (itemId == R.id.menu_delete_remind) {
             mWorkingNote.setAlertDate(0, false);
         }
@@ -1123,5 +1125,84 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             Toast.makeText(this, getString(R.string.export_html_success, path),
                     Toast.LENGTH_LONG).show();
         }
+    }
+
+    private static final String[] NOTE_INFO_PROJECTION = new String[] {
+            Notes.NoteColumns.CREATED_DATE, Notes.NoteColumns.MODIFIED_DATE, Notes.NoteColumns.PINNED
+    };
+
+    /**
+     * 弹出“便签信息”对话框：字数、行数、段落数、字符数、预计阅读时长、创建与修改时间、置顶状态。
+     *
+     * 统计在内存里遍历一次正文完成，不查 data 表——正文此时已经在 WorkingNote 中，
+     * 再查一次库只会产生一次多余的 IPC。元信息（时间与置顶）才走一次轻量投影查询。
+     */
+    private void showNoteInfo() {
+        getWorkingText();
+        String content = mWorkingNote.getContent();
+        if (content == null) {
+            content = "";
+        }
+        int chars = content.length();
+        int words = 0;
+        int lines = 1;
+        int paragraphs = 0;
+        boolean lastIsBlank = true;
+        for (int i = 0; i < chars; i++) {
+            char c = content.charAt(i);
+            if (c == '\n') {
+                lines++;
+            }
+            if (!Character.isWhitespace(c)) {
+                words++;
+                lastIsBlank = false;
+            } else if (c == '\n' && !lastIsBlank) {
+                paragraphs++;
+                lastIsBlank = true;
+            }
+        }
+        if (!lastIsBlank) {
+            paragraphs++;
+        }
+        // 按成人阅读约每分钟 300 字估算，至少显示 1 分钟
+        int minutes = Math.max(1, (int) Math.ceil(words / 300.0));
+
+        String created = "-";
+        String modified = "-";
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(
+                    ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, mWorkingNote.getNoteId()),
+                    NOTE_INFO_PROJECTION, null, null, null);
+            if (cursor != null && cursor.moveToFirst()) {
+                created = formatDateTime(cursor.getLong(0));
+                modified = formatDateTime(cursor.getLong(1));
+                mPinned = cursor.getInt(2) == 1;
+            }
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+
+        String message = getString(R.string.note_info_format, words, lines, paragraphs, chars, minutes,
+                created, modified,
+                getString(mPinned ? R.string.note_info_pinned : R.string.note_info_unpinned));
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.menu_note_info)
+                .setMessage(message)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    /**
+     * 把毫秒时间戳格式化为 yyyy-MM-dd HH:mm，非法值统一显示为短横线。
+     */
+    private String formatDateTime(long millis) {
+        if (millis <= 0) {
+            return "-";
+        }
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
+        return format.format(new Date(millis));
     }
 }

@@ -63,6 +63,10 @@
         android:title="@string/menu_duplicate" />
 
     <item
+        android:id="@+id/menu_note_info"
+        android:title="@string/menu_note_info" />
+
+    <item
         android:id="@+id/menu_delete_remind"
         android:title="@string/menu_remove_remind" />
 </menu>
