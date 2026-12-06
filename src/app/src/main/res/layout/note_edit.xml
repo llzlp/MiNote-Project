@@ -169,7 +169,7 @@
         android:layout_height="43dip"
         android:layout_width="wrap_content"
         android:background="@drawable/bg_color_btn_mask"
-        android:layout_gravity="top|right" 
+        android:layout_gravity="top|end" 
         android:contentDescription="@string/image_desc" />
 
     <LinearLayout
