@@ -67,6 +67,10 @@
         android:title="@string/menu_note_info" />
 
     <item
+        android:id="@+id/menu_insert_date"
+        android:title="@string/menu_insert_date" />
+
+    <item
         android:id="@+id/menu_set_tag"
         android:title="@string/menu_set_tag" />
 

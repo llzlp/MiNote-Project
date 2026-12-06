@@ -705,6 +705,8 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             duplicateNote();
         } else if (itemId == R.id.menu_note_info) {
             showNoteInfo();
+        } else if (itemId == R.id.menu_insert_date) {
+            insertDate();
         } else if (itemId == R.id.menu_set_tag) {
             setTag();
         } else if (itemId == R.id.menu_clear_tag) {
@@ -1372,5 +1374,26 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             mWordCount.setTextColor(NightModeHelper.isNightMode(this)
                     ? NightModeHelper.NIGHT_TEXT_PRIMARY : 0xFF666666);
         }
+    }
+
+    /**
+     * 在光标处插入当前日期（yyyy-MM-dd，不带时间）。
+     *
+     * 与“插入时间”共用 insertTimestamp 的编辑器操作思路：
+     * 都通过 Selection 取光标位置后插入字符串，再把光标移到插入内容之后，
+     * 保证用户可以继续接着写；区别只是格式粒度不同。
+     */
+    private void insertDate() {
+        if (mNoteEditor == null) {
+            return;
+        }
+        int start = mNoteEditor.getSelectionStart();
+        String date = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                .format(new Date());
+        Editable editable = mNoteEditor.getText();
+        editable.insert(start, date);
+        mNoteEditor.setSelection(start + date.length());
+        Toast.makeText(this, getString(R.string.date_inserted, date),
+                Toast.LENGTH_SHORT).show();
     }
 }
