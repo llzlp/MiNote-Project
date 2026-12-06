@@ -84,7 +84,7 @@ public class NotesPreferenceActivity extends PreferenceActivity {
         registerReceiver(mReceiver, filter);
 
         mOriAccounts = null;
-        View header = LayoutInflater.from(this).inflate(R.layout.settings_header, null);
+        View header = LayoutInflater.from(this).inflate(R.layout.settings_header, getListView(), false);
         getListView().addHeaderView(header, null, true);
     }
 
