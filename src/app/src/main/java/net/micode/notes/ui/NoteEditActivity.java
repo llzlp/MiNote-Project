@@ -562,8 +562,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
     public void onClick(View v) {
         int id = v.getId();
         if (id == R.id.btn_set_bg_color) {            mNoteBgColorSelector.setVisibility(View.VISIBLE);
-            findViewById(sBgSelectorSelectionMap.get(mWorkingNote.getBgColorId())).setVisibility(
-                    -                    View.VISIBLE);
+            findViewById(sBgSelectorSelectionMap.get(mWorkingNote.getBgColorId())).setVisibility(View.VISIBLE);
         } else if (id == R.id.btn_insert_time) {
             insertTimestamp();
         } else if (id == R.id.btn_export_md) {
