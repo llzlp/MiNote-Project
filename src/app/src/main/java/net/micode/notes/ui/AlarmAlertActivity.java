@@ -40,6 +40,14 @@ import net.micode.notes.tool.DataUtils;
 import java.io.IOException;
 
 
+/**
+ * 便签提醒到点后的弹窗页面。
+ *
+ * 职责：在闹钟触发时展示提醒界面、播放提示音，并提供"查看便签/稍后提醒"操作。
+ *
+ * 设计意图：用独立 Activity 而不是普通对话框，是为了能在锁屏或其它应用之上展示，
+ * 保证提醒不会被错过；提醒逻辑与列表/编辑页解耦，互不影响。
+ */
 public class AlarmAlertActivity extends Activity implements OnClickListener, OnDismissListener {
     private long mNoteId;
     private String mSnippet;

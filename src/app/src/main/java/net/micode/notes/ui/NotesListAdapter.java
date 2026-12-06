@@ -31,6 +31,15 @@ import java.util.HashSet;
 import java.util.Iterator;
 
 
+/**
+ * 便签列表的数据适配器。
+ *
+ * 职责：把 ContentProvider 返回的 Cursor 包装成 NoteItemData 列表，负责创建列表项
+ * 视图、维护多选状态，并在数据变化时通知界面刷新。
+ *
+ * 设计意图：把"取数据"和"画视图"分开——Cursor 变化只重建数据列表，视图复用交给
+ * ListView 的 convertView 机制，避免每次刷新都重新 inflate 布局。
+ */
 public class NotesListAdapter extends CursorAdapter {
     private static final String TAG = "NotesListAdapter";
     private Context mContext;

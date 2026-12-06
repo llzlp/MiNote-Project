@@ -27,6 +27,14 @@ import android.widget.PopupMenu.OnMenuItemClickListener;
 
 import net.micode.notes.R;
 
+/**
+ * 标题栏下拉菜单控件。
+ *
+ * 职责：承载列表页"新建文件夹/导出/设置/搜索"等入口，负责弹出与收起菜单面板。
+ *
+ * 设计意图：不复用系统 PopupMenu，是为了让菜单项能带上图标与自定义背景，保持 MIUI
+ * 风格的视觉一致性；菜单项的点击事件通过接口回传给 Activity，控件本身不处理业务。
+ */
 public class DropdownMenu {
     private Button mButton;
     private PopupMenu mPopupMenu;
