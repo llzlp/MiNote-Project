@@ -79,6 +79,17 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.HashSet;
 
+/**
+ * 便签列表主界面。
+ *
+ * 职责：展示根目录下的便签与文件夹，处理新建、批量删除、移动、导出、搜索、
+ * 同步等入口；同时维护 NOTE_LIST / SUB_FOLDER / CALL_RECORD_FOLDER 三种界面状态。
+ *
+ * 设计意图：整个应用只保留一个列表 Activity，通过 mState 切换行为，避免为每种
+ * 目录再建一个 Activity，减少页面间跳转与状态同步成本；数据通过 CursorAdapter
+ * 直接绑定 ContentProvider 的游标，数据变化由 ContentObserver 驱动刷新，界面层
+ * 不持有业务数据副本。
+ */
 public class NotesListActivity extends Activity implements OnClickListener, OnItemLongClickListener {
     private static final int FOLDER_NOTE_LIST_QUERY_TOKEN = 0;
 
@@ -137,6 +148,9 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
     private final static int REQUEST_CODE_NEW_NODE  = 103;
 
     @Override
+    /**
+     * 初始化列表界面：绑定布局、注册数据观察者、首次进入时插入使用说明便签。
+     */
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.note_list);
@@ -148,6 +162,9 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         setAppInfoFromRawRes();
 
         // 维护新增：若用户在设置页开启了夜间模式，则列表界面渲染完成后统一切换为深色配色
+    /**
+     * 维护新增：按用户偏好对当前界面应用夜间模式。从设置页返回时界面不会重建，因此 onResume 中也需要再次调用。
+     */
         applyNightModeIfEnabled();
     }
 
@@ -162,6 +179,9 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
     }
 
     @Override
+    /**
+     * 回到前台时刷新列表与夜间模式配色，保证从编辑页/设置页返回后界面状态正确。
+     */
     protected void onResume() {
         super.onResume();
         applyNightModeIfEnabled();
@@ -215,7 +235,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                     ResourceParser.RED);
             note.setWorkingText(sb.toString());
             if (note.saveNote()) {
-                sp.edit().putBoolean(PREFERENCE_ADD_INTRODUCTION, true).commit();
+                sp.edit().putBoolean(PREFERENCE_ADD_INTRODUCTION, true).apply();
             } else {
                 Log.e(TAG, "Save introduction note error");
                 return;
@@ -234,7 +254,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         mBackgroundQueryHandler = new BackgroundQueryHandler(this.getContentResolver());
         mCurrentFolderId = Notes.ID_ROOT_FOLDER;
         mNotesListView = (ListView) findViewById(R.id.notes_list);
-        mNotesListView.addFooterView(LayoutInflater.from(this).inflate(R.layout.note_list_footer, null),
+        mNotesListView.addFooterView(LayoutInflater.from(this).inflate(R.layout.note_list_footer, mNotesListView, false),
                 null, false);
         mNotesListView.setOnItemClickListener(new OnListItemClickListener());
         mNotesListView.setOnItemLongClickListener(this);
@@ -351,6 +371,9 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                                          new DialogInterface.OnClickListener() {
                                              public void onClick(DialogInterface dialog,
                                                      int which) {
+    /**
+     * 批量删除选中的便签；删除动作交给 DataUtils 在事务内完成，避免删一半失败留下脏数据。
+     */
                                                  batchDelete();
                                              }
                                          });
@@ -433,7 +456,8 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         mBackgroundQueryHandler.startQuery(FOLDER_NOTE_LIST_QUERY_TOKEN, null,
                 Notes.CONTENT_NOTE_URI, NoteItemData.PROJECTION, selection, new String[] {
                     String.valueOf(mCurrentFolderId)
-                }, NoteColumns.TYPE + " DESC," + NoteColumns.MODIFIED_DATE + " DESC");
+                }, NoteColumns.PINNED + " DESC," + NoteColumns.TYPE + " DESC,"
+                        + NoteColumns.MODIFIED_DATE + " DESC");
     }
 
     private final class BackgroundQueryHandler extends AsyncQueryHandler {
@@ -481,6 +505,9 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         builder.show();
     }
 
+    /**
+     * 新建便签并跳转到编辑页；新便签先建空记录再进入编辑，保证用户返回时列表里能看到这条便签。
+     */
     private void createNewNote() {
         Intent intent = new Intent(this, NoteEditActivity.class);
         intent.setAction(Intent.ACTION_INSERT_OR_EDIT);
@@ -552,6 +579,9 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         }
     }
 
+    /**
+     * 打开一条便签进入编辑页；通过 Intent 传 id，编辑页自行加载数据，避免大对象跨进程传递。
+     */
     private void openNode(NoteItemData data) {
         Intent intent = new Intent(this, NoteEditActivity.class);
         intent.setAction(Intent.ACTION_VIEW);
@@ -559,6 +589,9 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         this.startActivityForResult(intent, REQUEST_CODE_OPEN_NODE);
     }
 
+    /**
+     * 进入子文件夹；只切换当前查询的 Uri 与标题，复用同一个 Activity 实例。
+     */
     private void openFolder(NoteItemData data) {
         mCurrentFolderId = data.getId();
         startAsyncNotesListQuery();
@@ -795,12 +828,18 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
     }
 
     @Override
+    /**
+     * 处理标题栏菜单点击；菜单项较多，用 if-else 链按 id 分发，便于后续增删功能。
+     */
     public boolean onOptionsItemSelected(MenuItem item) {
         // AGP 9 起 R.id.* 不再是编译期常量，原 switch 改写为等价的 if-else 分支链
         int itemId = item.getItemId();
         if (itemId == R.id.menu_new_folder) {
             showCreateOrModifyFolderDialog(true);
         } else if (itemId == R.id.menu_export_text) {
+    /**
+     * 导出便签到文本文件；导出前先确认存储可用，失败时给出明确提示而不是静默失败。
+     */
             exportNoteToText();
         } else if (itemId == R.id.menu_sync) {
             if (isSyncMode()) {

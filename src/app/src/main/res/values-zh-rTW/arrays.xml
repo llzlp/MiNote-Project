@@ -16,8 +16,4 @@
 -->
 
 <resources>
-    <string-array name="menu_share_ways">
-        <item>短信</item>
-        <item>郵件</item>
-    </string-array>
 </resources>

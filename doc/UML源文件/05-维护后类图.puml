@@ -1,0 +1,93 @@
+@startuml 维护后类图
+skinparam defaultFontName Microsoft YaHei
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor White
+  BorderColor Black
+}
+skinparam class<<新增类>> {
+  BackgroundColor #C8E6C9
+}
+skinparam class<<修改类>> {
+  BackgroundColor #FFE0B2
+}
+
+package "net.micode.notes.tool" {
+  class "NightModeHelper" as NMH <<新增类>> {
+    + isNightMode(Context) : boolean
+    + setNightMode(Context, boolean)
+    + applyNightMode(View)
+  }
+  class "SystemDarkModeUtils" as SDM <<新增类>> {
+    + isSystemDarkMode(Context) : boolean
+  }
+  class "BackupUtils" as BU <<修改类>> {
+    + exportNoteAsMarkdown(Context, long) : String
+    + buildMarkdown(Note, NoteData) : String
+    + exportNoteAsHtml(Context, long) : String
+    + buildHtml(Note, NoteData) : String
+    - escapeHtml(String) : String
+  }
+  class ResourceParser
+}
+
+package "net.micode.notes.data" {
+  class "NotesDatabaseHelper" as NDH <<修改类>> {
+    - upgradeToV5(SQLiteDatabase)
+    - upgradeToV6(SQLiteDatabase)
+  }
+  class Notes
+}
+
+package "net.micode.notes.ui" {
+  class "NoteEditActivity" as NEA <<修改类>> {
+    + updateWordCount(CharSequence)
+    + insertTimestamp()
+    + insertDate()
+    + showNoteInfo()
+    + duplicateNote()
+    + saveTag(String)
+    + clearTag()
+    + restoreFromTrash()
+  }
+  class "NotesListActivity" as NLA <<修改类>> {
+    + applyNightModeIfEnabled()
+    + exportNoteToText()
+  }
+  class "NotesPreferenceActivity" as NPA <<修改类>> {
+    + onCreate(Bundle)
+  }
+  class "NotesListItem" as NLI <<修改类>> {
+    + bind(Context, Note)
+  }
+}
+
+package "res 资源文件" {
+  class "note_edit.xml" as L1 <<修改类>>
+  class "preferences.xml" as L2 <<修改类>>
+  class "strings.xml" as L3 <<修改类>>
+}
+
+NEA --> NMH : 应用深色配色
+NEA --> SDM : 跟随系统判断
+NLA --> NMH : 应用深色配色
+NLA --> SDM : 跟随系统判断
+NPA ..> NMH : 写入开关状态
+NPA ..> SDM : 手动优先于系统
+NEA --> BU : 导出 Markdown / HTML
+NEA --> NDH : 读写 pinned / tag
+NLA --> NDH : 按 pinned 排序查询
+NLI ..> NDH : 读取字数与标签
+NEA --> L1 : 新增底部状态栏
+NPA --> L2 : 新增开关项与编辑项
+NEA ..> L3 : 新增文案
+NLA ..> L3 : 新增文案
+NMH --> ResourceParser : 复用颜色体系
+NDH --> Notes : 表结构对应实体
+
+note bottom
+绿色 = 维护新增的类
+橙色 = 维护修改的类
+白色 = 原有未改动的类
+end note
+@enduml

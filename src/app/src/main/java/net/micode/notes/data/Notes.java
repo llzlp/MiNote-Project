@@ -17,6 +17,15 @@
 package net.micode.notes.data;
 
 import android.net.Uri;
+/**
+ * 便签数据模型的常量与契约定义。
+ *
+ * 职责：统一定义便签/文件夹的类型常量、根目录 id、ContentProvider 的 Authority、
+ * 表名、各列列名，以及 TextNote、CallNote、DataColumns 等内部契约接口。
+ *
+ * 设计意图：把所有"魔法字符串"集中到常量类，任何一处改表结构只需要改这里；
+ * 内部接口按表的逻辑分组（便签正文、通话记录、通用列），避免一个巨型接口。
+ */
 public class Notes {
     public static final String AUTHORITY = "micode_notes";
     public static final String TAG = "Notes";
@@ -165,6 +174,18 @@ public class Notes {
          * <P> Type : INTEGER (long) </P>
          */
         public static final String VERSION = "version";
+
+        /**
+         * 置顶标记，0 表示普通便签，1 表示置顶便签
+         * <P> Type : INTEGER (0/1) </P>
+         */
+        public static final String PINNED = "pinned";
+
+        /**
+         * 便签标签，空串表示未打标签
+         * <P> Type : TEXT </P>
+         */
+        public static final String TAG = "tag";
     }
 
     public interface DataColumns {

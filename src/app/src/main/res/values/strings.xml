@@ -22,10 +22,8 @@
     <string name="app_widget4x4">Notes 4x4</string>
     <string name="widget_havenot_content">No associated note found, click to create associated note.</string>
     <string name="widget_under_visit_mode">Privacy mode，can not see note content</string>
-    <string name="notelist_string_info">...</string>
+    <string name="notelist_string_info">…</string>
     <string name="notelist_menu_new">Add note</string>
-    <string name="delete_remind_time_message">Delete reminder successfully</string>
-    <string name="set_remind_time_message">Set reminder</string>
     <string name="note_alert_expired">Expired</string>
     <string name="format_date_ymd">yyyyMMdd</string>
     <string name="format_datetime_mdhm">MMMd kk:mm</string>
@@ -85,7 +83,7 @@
     <string name="failed_sdcard_export">Export fail</string>
     <string name="format_exported_file_location">Export text file (%1$s) to SD (%2$s) directory</string>
     <!-- Sync -->
-    <string name="ticker_syncing">Syncing notes...</string>
+    <string name="ticker_syncing">Syncing notes…</string>
     <string name="ticker_success">Sync is successful</string>
     <string name="ticker_fail">Sync is failed</string>
     <string name="ticker_cancel">Sync is canceled</string>
@@ -93,9 +91,9 @@
     <string name="error_sync_network">Sync failed, please check network and account settings</string>
     <string name="error_sync_internal">Sync failed, internal error occurs</string>
     <string name="error_sync_cancelled">Sync is canceled</string>
-    <string name="sync_progress_login">Logging into %1$s...</string>
-    <string name="sync_progress_init_list">Getting remote note list...</string>
-    <string name="sync_progress_syncing">Synchronize local notes with Google Task...</string>
+    <string name="sync_progress_login">Logging into %1$s…</string>
+    <string name="sync_progress_init_list">Getting remote note list…</string>
+    <string name="sync_progress_syncing">Synchronize local notes with Google Task…</string>
     <!-- Preferences -->
     <string name="preferences_title">Settings</string>
     <string name="preferences_account_title">Sync account</string>
@@ -116,21 +114,14 @@
     <string name="preferences_toast_success_set_accout">%1$s has been set as the sync account</string>
     <string name="preferences_bg_random_appear_title">New note background color random</string>
 
-    <string name="button_delete">Delete</string>
     <string name="call_record_folder_name">Call notes</string>
     <string name="hint_foler_name">Input name</string>
 
     <string name="search_label">Searching Notes</string>
     <string name="search_hint">Search notes</string>
     <string name="search_setting_description">Text in your notes</string>
-    <string name="search">Notes</string>
     <string name="datetime_dialog_ok">set</string>
-    <string name="datetime_dialog_cancel">cancel</string>
-    <plurals name="search_results_title">
-         <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> result for \"<xliff:g id="search" example="???">%2$s</xliff:g>\"</item>
-        <!-- Case of 0 or 2 or more results. -->
-        <item quantity="other"><xliff:g id="number" example="15">%1$s</xliff:g> results for \"<xliff:g id="search" example="???">%2$s</xliff:g>\"</item>
-    </plurals>
+    <string name="datetime_dialog_cancel">Cancel</string>
 
     <!-- 维护新增：便签字数统计 -->
     <string name="word_count_init">字数 0 · 行数 0</string>
@@ -144,6 +135,36 @@
     <!-- 维护新增：夜间模式 -->
     <string name="preferences_night_mode_title">夜间模式</string>
     <string name="preferences_night_mode_summary">开启后便签列表与编辑界面使用深色配色</string>
-    <string name="menu_night_mode">夜间模式</string>
 
+    <string name="menu_pin">置顶便签</string>
+    <string name="menu_unpin">取消置顶</string>
+    <string name="pin_toast_pinned">已置顶，将显示在列表最前</string>
+    <string name="pin_toast_unpinned">已取消置顶</string>
+    <string name="list_time_with_count">%1$s · %2$d 字</string>
+    <string name="menu_export_md">导出为 Markdown</string>
+    <string name="export_md_success">已导出到：%1$s</string>
+    <string name="export_md_failed">导出失败，请检查存储空间</string>
+    <string name="export_md_short">导出 MD</string>
+    <string name="menu_export_html">导出为 HTML</string>
+    <string name="menu_duplicate">复制便签</string>
+    <string name="duplicate_success">已复制一份新便签</string>
+    <string name="duplicate_failed">复制失败</string>
+    <string name="export_html_success">已导出到：%1$s</string>
+    <string name="export_html_failed">导出失败，请检查存储空间</string>
+    <string name="menu_note_info">便签信息</string>
+    <string name="note_info_format">字数：%1$d\n行数：%2$d\n段落数：%3$d\n字符数（含空白）：%4$d\n预计阅读：约 %5$d 分钟\n创建时间：%6$s\n修改时间：%7$s\n置顶状态：%8$s</string>
+    <string name="note_info_pinned">已置顶</string>
+    <string name="note_info_unpinned">未置顶</string>
+    <string name="menu_set_tag">设置标签</string>
+    <string name="menu_clear_tag">清除标签</string>
+    <string name="menu_restore">恢复到原文件夹</string>
+    <string name="tag_hint">输入标签，例如：工作</string>
+    <string name="tag_saved">已添加标签 #%1$s</string>
+    <string name="tag_cleared">已清除标签</string>
+    <string name="restore_success">已恢复到原文件夹</string>
+    <string name="menu_insert_date">插入日期</string>
+    <string name="date_inserted">已插入 %1$s</string>
+    <string name="image_desc">图片</string>
+    <string name="format_call_record_folder">%1$s%2$s</string>
+    <string name="format_folder_title">%1$s %2$s</string>
 </resources>

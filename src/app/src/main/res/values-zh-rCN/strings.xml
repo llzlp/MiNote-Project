@@ -24,8 +24,6 @@
     <string name="widget_under_visit_mode">访客模式下，便签内容不可见</string>
     <string name="notelist_string_info">...</string>
     <string name="notelist_menu_new">新建便签</string>
-    <string name="delete_remind_time_message">成功删除提醒</string>
-    <string name="set_remind_time_message">创建提醒</string>
     <string name="note_alert_expired">已过期</string>
     <string name="format_date_ymd">yyyyMMdd</string>
     <string name="format_datetime_mdhm">MM月dd日 kk:mm</string>
@@ -110,13 +108,11 @@
     <string name="preferences_toast_cannot_change_account">正在同步中，不能修改同步帐号</string>
     <string name="preferences_toast_success_set_accout">同步帐号已设置为%1$s</string>
     <string name="preferences_bg_random_appear_title">新建便签背景颜色随机</string>
-    <string name="button_delete">删除</string>
     <string name="call_record_folder_name">通话便签</string>
     <string name="hint_foler_name">请输入名称</string>
     <string name="search_label">正在搜索便签</string>
     <string name="search_hint">搜索便签</string>
     <string name="search_setting_description">便签中的文字</string>
-    <string name="search">便签</string>
     <string name="datetime_dialog_ok">设置</string>
     <string name="datetime_dialog_cancel">取消</string>
     <plurals name="search_results_title">

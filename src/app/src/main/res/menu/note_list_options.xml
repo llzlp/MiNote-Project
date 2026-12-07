@@ -21,7 +21,7 @@
         android:id="@+id/move"
         android:title="@string/menu_move"
         android:icon="@drawable/menu_move"
-        android:showAsAction="always|withText" />
+        android:showAsAction="ifRoom|withText" />
 
     <item
         android:id="@+id/delete"

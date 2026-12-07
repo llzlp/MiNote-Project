@@ -29,6 +29,14 @@ import android.content.DialogInterface.OnClickListener;
 import android.text.format.DateFormat;
 import android.text.format.DateUtils;
 
+/**
+ * 日期时间选择对话框。
+ *
+ * 职责：把系统的 DatePicker 与 TimePicker 组合成一个对话框，选择完成后通过回调
+ * 把毫秒时间戳交给调用方（便签提醒功能）。
+ *
+ * 设计意图：把"选择时间"这一交互封装成可复用组件，编辑页只关心"选完之后做什么"。
+ */
 public class DateTimePickerDialog extends AlertDialog implements OnClickListener {
 
     private Calendar mDate = Calendar.getInstance();

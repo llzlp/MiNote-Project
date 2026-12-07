@@ -27,10 +27,19 @@ import net.micode.notes.data.Notes.DataConstants;
 import net.micode.notes.data.Notes.NoteColumns;
 
 
+/**
+ * SQLite 数据库的创建与升级。
+ *
+ * 职责：定义 note 与 data 两张表的建表语句、索引，处理版本升级时的表结构调整，
+ * 并提供单例式的数据库访问入口。
+ *
+ * 设计意图：把 DDL 与"升级迁移"逻辑集中管理，避免各处自己 openDatabase；升级时用
+ * ALTER TABLE 保留用户已有便签，而不是删表重建，这是数据类应用的基本要求。
+ */
 public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "note.db";
 
-    private static final int DB_VERSION = 4;
+    private static final int DB_VERSION = 6;
 
     public interface TABLE {
         public static final String NOTE = "note";
@@ -60,7 +69,9 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             NoteColumns.LOCAL_MODIFIED + " INTEGER NOT NULL DEFAULT 0," +
             NoteColumns.ORIGIN_PARENT_ID + " INTEGER NOT NULL DEFAULT 0," +
             NoteColumns.GTASK_ID + " TEXT NOT NULL DEFAULT ''," +
-            NoteColumns.VERSION + " INTEGER NOT NULL DEFAULT 0" +
+            NoteColumns.VERSION + " INTEGER NOT NULL DEFAULT 0," +
+            NoteColumns.PINNED + " INTEGER NOT NULL DEFAULT 0," +
+            NoteColumns.TAG + " TEXT NOT NULL DEFAULT ''" +
         ")";
 
     private static final String CREATE_DATA_TABLE_SQL =
@@ -295,12 +306,18 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     }
 
     @Override
+    /**
+     * 首次创建数据库时建表并建索引，索引用于加速"按文件夹查便签"这一最常用查询。
+     */
     public void onCreate(SQLiteDatabase db) {
         createNoteTable(db);
         createDataTable(db);
     }
 
     @Override
+    /**
+     * 版本升级时逐版本迁移表结构，保留用户已有便签，而不是删表重建。
+     */
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         boolean reCreateTriggers = false;
         boolean skipV2 = false;
@@ -319,6 +336,16 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
 
         if (oldVersion == 3) {
             upgradeToV4(db);
+            oldVersion++;
+        }
+
+        if (oldVersion == 4) {
+            upgradeToV5(db);
+            oldVersion++;
+        }
+
+        if (oldVersion == 5) {
+            upgradeToV6(db);
             oldVersion++;
         }
 
@@ -358,5 +385,29 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private void upgradeToV4(SQLiteDatabase db) {
         db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.VERSION
                 + " INTEGER NOT NULL DEFAULT 0");
+    }
+
+    /**
+     * v5：为便签表增加置顶标记。
+     *
+     * 用 ALTER TABLE 而不是重建表，保证用户已存的便签不丢；
+     * 老数据通过 DEFAULT 0 自动视为未置顶，不需要额外的 UPDATE 语句。
+     */
+    private void upgradeToV5(SQLiteDatabase db) {
+        db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.PINNED
+                + " INTEGER NOT NULL DEFAULT 0");
+    }
+
+    /**
+     * v6：为便签表增加标签列，并建立标签索引。
+     *
+     * 标签用 TEXT 存单个标签而不是建关联表：本项目一个便签只打一个标签，
+     * 建多对多表属于过度设计，反而增加联表查询成本。
+     */
+    private void upgradeToV6(SQLiteDatabase db) {
+        db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.TAG
+                + " TEXT NOT NULL DEFAULT ''");
+        db.execSQL("CREATE INDEX IF NOT EXISTS note_tag_index ON " + TABLE.NOTE
+                + "(" + NoteColumns.TAG + ")");
     }
 }

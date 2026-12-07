@@ -84,7 +84,7 @@ public class NotesPreferenceActivity extends PreferenceActivity {
         registerReceiver(mReceiver, filter);
 
         mOriAccounts = null;
-        View header = LayoutInflater.from(this).inflate(R.layout.settings_header, null);
+        View header = LayoutInflater.from(this).inflate(R.layout.settings_header, getListView(), false);
         getListView().addHeaderView(header, null, true);
     }
 
@@ -297,7 +297,7 @@ public class NotesPreferenceActivity extends PreferenceActivity {
             } else {
                 editor.putString(PREFERENCE_SYNC_ACCOUNT_NAME, "");
             }
-            editor.commit();
+            editor.apply();
 
             // clean up last sync time
             setLastSyncTime(this, 0);
@@ -327,7 +327,7 @@ public class NotesPreferenceActivity extends PreferenceActivity {
         if (settings.contains(PREFERENCE_LAST_SYNC_TIME)) {
             editor.remove(PREFERENCE_LAST_SYNC_TIME);
         }
-        editor.commit();
+        editor.apply();
 
         // clean up local gtask related info
         new Thread(new Runnable() {
@@ -351,7 +351,7 @@ public class NotesPreferenceActivity extends PreferenceActivity {
                 Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = settings.edit();
         editor.putLong(PREFERENCE_LAST_SYNC_TIME, time);
-        editor.commit();
+        editor.apply();
     }
 
     public static long getLastSyncTime(Context context) {

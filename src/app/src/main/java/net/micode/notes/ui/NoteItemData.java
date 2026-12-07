@@ -26,6 +26,15 @@ import net.micode.notes.data.Notes.NoteColumns;
 import net.micode.notes.tool.DataUtils;
 
 
+/**
+ * 列表项的数据载体。
+ *
+ * 职责：从 Cursor 的一行中解析出便签 id、类型、摘要、修改时间、提醒时间、所属文件夹
+ * 等信息，并向界面提供类型判断（是否文件夹、是否清单、是否提醒过期）。
+ *
+ * 设计意图：让界面层只面向对象而不是面向列下标，避免"魔数下标"散落在 UI 代码里；
+ * 同时把"这条数据是什么类型"的判断收敛到一处，便于后续调整数据库结构。
+ */
 public class NoteItemData {
     static final String [] PROJECTION = new String [] {
         NoteColumns.ID,

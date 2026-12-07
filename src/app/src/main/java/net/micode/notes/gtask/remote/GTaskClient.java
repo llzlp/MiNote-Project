@@ -61,6 +61,8 @@ import java.util.zip.Inflater;
 import java.util.zip.InflaterInputStream;
 
 
+import java.util.Locale;
+
 public class GTaskClient {
     private static final String TAG = GTaskClient.class.getSimpleName();
 
@@ -137,7 +139,7 @@ public class GTaskClient {
         }
 
         // login with custom domain if necessary
-        if (!(mAccount.name.toLowerCase().endsWith("gmail.com") || mAccount.name.toLowerCase()
+        if (!(mAccount.name.toLowerCase(Locale.ROOT).endsWith("gmail.com") || mAccount.name.toLowerCase(Locale.ROOT)
                 .endsWith("googlemail.com"))) {
             StringBuilder url = new StringBuilder(GTASK_URL).append("a/");
             int index = mAccount.name.indexOf('@') + 1;

@@ -1,0 +1,103 @@
+﻿@startuml 界面层类图
+skinparam defaultFontName Microsoft YaHei
+skinparam classAttributeIconSize 0
+
+package "net.micode.notes.ui" {
+
+  class NotesListActivity {
+    - mNotesListView : ListView
+    - mNotesListAdapter : NotesListAdapter
+    - mState : ListEditState
+    + onCreate(Bundle)
+    + onCreateOptionsMenu(Menu)
+    + onOptionsItemSelected(MenuItem)
+    - createNewNote()
+    - batchDelete()
+    - openFolder(NoteItemData)
+    - openNode(NoteItemData)
+    - exportNoteToText()
+  }
+
+  class NoteEditActivity {
+    - mWorkingNote : WorkingNote
+    - mNoteEditor : EditText
+    - mWordCount : TextView
+    + onCreate(Bundle)
+    + onOptionsItemSelected(MenuItem)
+    - saveNote() : boolean
+    - setReminder()
+    - updateWordCount(CharSequence)
+    - insertTimestamp()
+  }
+
+  class NotesPreferenceActivity {
+    + onCreate(Bundle)
+    + getSyncAccountName(Context) : String
+    + setLastSyncTime(Context, long)
+  }
+
+  class AlarmAlertActivity {
+    + onCreate(Bundle)
+    - showAlertDialog()
+  }
+
+  class NotesListAdapter {
+    - mListItems : ArrayList<NoteItemData>
+    + getView(int, View, ViewGroup) : View
+    + isSelectedItem(int) : boolean
+    + setCheckedItem(int, boolean)
+  }
+
+  class FoldersListAdapter {
+    + getView(int, View, ViewGroup) : View
+  }
+
+  class NoteItemData {
+    - mId : long
+    - mType : int
+    + getId() : long
+    + getType() : int
+  }
+
+  class NotesListItem {
+    + bind(NoteItemData, Cursor)
+    + getItemData() : NoteItemData
+  }
+
+  class NoteEditText {
+    + onKeyDown(int, KeyEvent) : boolean
+    + setOnTextViewChangeListener(OnTextViewChangeListener)
+  }
+
+  class DropdownMenu {
+    + setOnDropdownMenuItemClickListener(OnMenuItemClickListener)
+  }
+
+  class DateTimePicker {
+    + getTimeInMillis() : long
+  }
+
+  class DateTimePickerDialog {
+    + setOnDateTimeSetListener(OnDateTimeSetListener)
+  }
+}
+
+class WorkingNote
+class Note
+class NoteItemData
+class Notes
+
+NotesListActivity --> NotesListAdapter : 持有
+NotesListActivity --> NotesListItem : 列表项
+NotesListActivity --> DropdownMenu : 菜单
+NotesListActivity ..> NoteEditActivity : 打开便签
+NotesListActivity ..> NotesPreferenceActivity : 设置
+NotesListAdapter --> NoteItemData : 数据项
+NotesListItem --> NoteItemData
+NoteEditActivity --> WorkingNote : 编辑中的便签
+NoteEditActivity --> DateTimePickerDialog : 选择提醒时间
+NoteEditActivity --> NoteEditText
+AlarmAlertActivity ..> NotesListActivity : 提醒后返回
+NotesPreferenceActivity ..> WorkingNote : 读取同步配置
+@enduml
+

@@ -1,0 +1,410 @@
+{
+  "文件数": 40,
+  "总行数": 10299,
+  "代码行数": 7524,
+  "注释行数": 1309,
+  "空行数": 1466,
+  "注释率": 17.4,
+  "方法数": 471,
+  "平均方法长度": 12.8,
+  "最长方法": {
+    "name": "setContent",
+    "start": 229,
+    "len": 131,
+    "cc": 53
+  },
+  "平均圈复杂度": 3.14,
+  "复杂度>10的方法数": 21,
+  "超长方法(>=50行)数": 17,
+  "重复块数(6行窗口)": 119,
+  "重复组数": 105,
+  "Lint问题总数": 150,
+  "Lint按级别": {
+    "Warning": 133,
+    "Error": 15,
+    "Fatal": 2
+  },
+  "Lint按类型Top15": {
+    "RtlHardcoded": 32,
+    "ContentDescription": 26,
+    "TypographyEllipsis": 15,
+    "MissingTranslation": 12,
+    "UnusedResources": 10,
+    "InflateParams": 6,
+    "ApplySharedPref": 5,
+    "StaticFieldLeak": 5,
+    "UseCompoundDrawables": 4,
+    "PluralsCandidate": 3,
+    "ClickableViewAccessibility": 3,
+    "DefaultLocale": 2,
+    "RedundantLabel": 2,
+    "UnspecifiedImmutableFlag": 2,
+    "DisableBaselineAlignment": 2
+  },
+  "超长方法Top10": [
+    {
+      "name": "setContent",
+      "start": 229,
+      "len": 131,
+      "cc": 53
+    },
+    {
+      "name": "syncFolder",
+      "start": 354,
+      "len": 123,
+      "cc": 30
+    },
+    {
+      "name": "syncContent",
+      "start": 250,
+      "len": 102,
+      "cc": 21
+    },
+    {
+      "name": "showCreateOrModifyFolderDialog",
+      "start": 598,
+      "len": 83,
+      "cc": 10
+    },
+    {
+      "name": "initActivityState",
+      "start": 216,
+      "len": 81,
+      "cc": 11
+    },
+    {
+      "name": "initGTaskList",
+      "start": 171,
+      "len": 77,
+      "cc": 15
+    },
+    {
+      "name": "addLocalNode",
+      "start": 525,
+      "len": 72,
+      "cc": 14
+    },
+    {
+      "name": "addRemoteNode",
+      "start": 622,
+      "len": 71,
+      "cc": 11
+    },
+    {
+      "name": "pushIntoContentResolver",
+      "start": 181,
+      "len": 70,
+      "cc": 15
+    },
+    {
+      "name": "exportToText",
+      "start": 221,
+      "len": 62,
+      "cc": 11
+    }
+  ],
+  "高复杂度方法Top10": [
+    {
+      "name": "setContent",
+      "start": 229,
+      "len": 131,
+      "cc": 53
+    },
+    {
+      "name": "syncFolder",
+      "start": 354,
+      "len": 123,
+      "cc": 30
+    },
+    {
+      "name": "syncContent",
+      "start": 250,
+      "len": 102,
+      "cc": 21
+    },
+    {
+      "name": "commit",
+      "start": 443,
+      "len": 61,
+      "cc": 20
+    },
+    {
+      "name": "onValueChange",
+      "start": 78,
+      "len": 37,
+      "cc": 18
+    },
+    {
+      "name": "setContent",
+      "start": 100,
+      "len": 31,
+      "cc": 16
+    },
+    {
+      "name": "initGTaskList",
+      "start": 171,
+      "len": 77,
+      "cc": 15
+    },
+    {
+      "name": "pushIntoContentResolver",
+      "start": 181,
+      "len": 70,
+      "cc": 15
+    },
+    {
+      "name": "addLocalNode",
+      "start": 525,
+      "len": 72,
+      "cc": 14
+    },
+    {
+      "name": "switch",
+      "start": 94,
+      "len": 49,
+      "cc": 13
+    }
+  ],
+  "按文件的规模": [
+    {
+      "文件": "ui/NotesListActivity.java",
+      "总行": 959,
+      "代码行": 804,
+      "注释行": 53
+    },
+    {
+      "文件": "ui/NoteEditActivity.java",
+      "总行": 958,
+      "代码行": 760,
+      "注释行": 102
+    },
+    {
+      "文件": "gtask/remote/GTaskManager.java",
+      "总行": 801,
+      "代码行": 635,
+      "注释行": 64
+    },
+    {
+      "文件": "gtask/remote/GTaskClient.java",
+      "总行": 586,
+      "代码行": 451,
+      "注释行": 48
+    },
+    {
+      "文件": "gtask/data/SqlNote.java",
+      "总行": 506,
+      "代码行": 402,
+      "注释行": 17
+    },
+    {
+      "文件": "ui/DateTimePicker.java",
+      "总行": 486,
+      "代码行": 335,
+      "注释行": 96
+    },
+    {
+      "文件": "ui/NotesPreferenceActivity.java",
+      "总行": 389,
+      "代码行": 308,
+      "注释行": 26
+    },
+    {
+      "文件": "model/WorkingNote.java",
+      "总行": 369,
+      "代码行": 265,
+      "注释行": 38
+    },
+    {
+      "文件": "data/NotesDatabaseHelper.java",
+      "总行": 363,
+      "代码行": 256,
+      "注释行": 60
+    },
+    {
+      "文件": "gtask/data/Task.java",
+      "总行": 352,
+      "代码行": 248,
+      "注释行": 41
+    },
+    {
+      "文件": "tool/BackupUtils.java",
+      "总行": 345,
+      "代码行": 249,
+      "注释行": 51
+    },
+    {
+      "文件": "gtask/data/TaskList.java",
+      "总行": 344,
+      "代码行": 249,
+      "注释行": 36
+    },
+    {
+      "文件": "data/NotesProvider.java",
+      "总行": 306,
+      "代码行": 249,
+      "注释行": 26
+    },
+    {
+      "文件": "tool/DataUtils.java",
+      "总行": 296,
+      "代码行": 248,
+      "注释行": 18
+    },
+    {
+      "文件": "data/Notes.java",
+      "总行": 280,
+      "代码行": 74,
+      "注释行": 157
+    },
+    {
+      "文件": "model/Note.java",
+      "总行": 254,
+      "代码行": 190,
+      "注释行": 28
+    },
+    {
+      "文件": "ui/NoteItemData.java",
+      "总行": 225,
+      "代码行": 174,
+      "注释行": 15
+    },
+    {
+      "文件": "ui/NoteEditText.java",
+      "总行": 218,
+      "代码行": 158,
+      "注释行": 31
+    },
+    {
+      "文件": "gtask/data/SqlData.java",
+      "总行": 190,
+      "代码行": 139,
+      "注释行": 15
+    },
+    {
+      "文件": "ui/NotesListAdapter.java",
+      "总行": 185,
+      "代码行": 143,
+      "注释行": 18
+    },
+    {
+      "文件": "tool/ResourceParser.java",
+      "总行": 182,
+      "代码行": 132,
+      "注释行": 20
+    },
+    {
+      "文件": "ui/AlarmAlertActivity.java",
+      "总行": 159,
+      "代码行": 119,
+      "注释行": 19
+    },
+    {
+      "文件": "tool/NightModeHelper.java",
+      "总行": 156,
+      "代码行": 73,
+      "注释行": 69
+    },
+    {
+      "文件": "gtask/remote/GTaskASyncTask.java",
+      "总行": 139,
+      "代码行": 100,
+      "注释行": 16
+    },
+    {
+      "文件": "widget/NoteWidgetProvider.java",
+      "总行": 133,
+      "代码行": 98,
+      "注释行": 18
+    },
+    {
+      "文件": "gtask/remote/GTaskSyncService.java",
+      "总行": 129,
+      "代码行": 91,
+      "注释行": 15
+    },
+    {
+      "文件": "ui/NotesListItem.java",
+      "总行": 123,
+      "代码行": 95,
+      "注释行": 15
+    },
+    {
+      "文件": "tool/GTaskStringUtils.java",
+      "总行": 114,
+      "代码行": 49,
+      "注释行": 15
+    },
+    {
+      "文件": "gtask/data/Node.java",
+      "总行": 102,
+      "代码行": 54,
+      "注释行": 15
+    },
+    {
+      "文件": "ui/DateTimePickerDialog.java",
+      "总行": 90,
+      "代码行": 62,
+      "注释行": 15
+    },
+    {
+      "文件": "gtask/data/MetaData.java",
+      "总行": 83,
+      "代码行": 51,
+      "注释行": 16
+    },
+    {
+      "文件": "ui/FoldersListAdapter.java",
+      "总行": 81,
+      "代码行": 50,
+      "注释行": 16
+    },
+    {
+      "文件": "data/Contact.java",
+      "总行": 74,
+      "代码行": 49,
+      "注释行": 15
+    },
+    {
+      "文件": "ui/AlarmInitReceiver.java",
+      "总行": 66,
+      "代码行": 41,
+      "注释行": 15
+    },
+    {
+      "文件": "ui/DropdownMenu.java",
+      "总行": 62,
+      "代码行": 38,
+      "注释行": 15
+    },
+    {
+      "文件": "widget/NoteWidgetProvider_2x.java",
+      "总行": 48,
+      "代码行": 24,
+      "注释行": 15
+    },
+    {
+      "文件": "widget/NoteWidgetProvider_4x.java",
+      "总行": 47,
+      "代码行": 23,
+      "注释行": 15
+    },
+    {
+      "文件": "gtask/exception/ActionFailureException.java",
+      "总行": 34,
+      "代码行": 13,
+      "注释行": 15
+    },
+    {
+      "文件": "gtask/exception/NetworkFailureException.java",
+      "总行": 34,
+      "代码行": 13,
+      "注释行": 15
+    },
+    {
+      "文件": "ui/AlarmReceiver.java",
+      "总行": 31,
+      "代码行": 12,
+      "注释行": 15
+    }
+  ]
+}

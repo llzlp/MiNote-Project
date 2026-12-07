@@ -1,0 +1,96 @@
+@startuml 数据模型层类图
+skinparam defaultFontName Microsoft YaHei
+skinparam classAttributeIconSize 0
+
+package "net.micode.notes.model" {
+  class Note {
+    - mId : long
+    - mAlertDate : long
+    - mBgColorId : int
+    + getId() : long
+    + setAlertDate(long)
+    + getBgColorId() : int
+  }
+
+  class WorkingNote {
+    - mNote : Note
+    - mContent : String
+    - mIsNewNote : boolean
+    + createEmptyNote(Context, long, int, int, int) : WorkingNote
+    + loadNote(Context, long) : WorkingNote
+    + saveNote(Context) : boolean
+    + setBgColorId(int)
+    + getContent() : String
+    + setCheckListMode(int)
+  }
+}
+
+package "net.micode.notes.data" {
+  class Notes {
+    <<utility>>
+    + ID_ROOT_FOLDER : long
+    + TYPE_NOTE : int
+    + TYPE_FOLDER : int
+    + CONTENT_URI : Uri
+  }
+
+  class NotesProvider {
+    + onCreate() : boolean
+    + query(...) : Cursor
+    + insert(...) : Uri
+    + update(...) : int
+    + delete(...) : int
+    - getType(Uri) : int
+  }
+
+  class NotesDatabaseHelper {
+    - mDatabase : SQLiteDatabase
+    + onCreate(SQLiteDatabase)
+    + onUpgrade(SQLiteDatabase, int, int)
+    + getWritableDatabase() : SQLiteDatabase
+  }
+
+  class Contact {
+    + getContactName(Context, String) : String
+  }
+
+  class "Notes.TextNote" as TextNote {
+    + CONTENT : String
+    + MODE_CHECK_LIST : int
+  }
+
+  class "Notes.NoteColumns" as NoteColumns {
+    + ID : String
+    + SNIPPET : String
+    + MODIFIED_DATE : String
+  }
+}
+
+package "net.micode.notes.tool" {
+  class ResourceParser {
+    + getBgResourceId(int) : int
+    + getFontSizeId(int) : int
+  }
+  class DataUtils {
+    + batchDelete(Context, List<Long>) : int
+  }
+  class BackupUtils {
+    + exportToText() : boolean
+  }
+  class NightModeHelper {
+    + isNightMode(Context) : boolean
+    + applyNightMode(View)
+  }
+}
+
+WorkingNote *-- Note : 组合
+WorkingNote ..> NotesProvider : 通过 Uri 读写
+Note --> NoteColumns : 使用列名
+TextNote --|> Notes
+NoteColumns --|> Notes
+NotesProvider --> NotesDatabaseHelper : 使用
+NotesDatabaseHelper ..> NoteColumns : 建表
+ResourceParser ..> Note : 解析颜色/字号
+DataUtils ..> NotesProvider : 批量删除
+NightModeHelper ..> ResourceParser
+@enduml

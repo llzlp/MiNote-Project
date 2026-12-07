@@ -1,0 +1,62 @@
+@startuml 包图
+skinparam defaultFontName Microsoft YaHei
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+
+package "net.micode.notes" {
+
+  package "ui（界面层）" as ui {
+    [NotesListActivity]
+    [NoteEditActivity]
+    [NotesPreferenceActivity]
+    [AlarmAlertActivity]
+  }
+
+  package "widget（桌面小部件）" as widget {
+    [NoteWidgetProvider]
+    [NoteWidgetProvider_2x]
+    [NoteWidgetProvider_4x]
+  }
+
+  package "model（领域模型层）" as model {
+    [Note]
+    [WorkingNote]
+  }
+
+  package "data（数据访问层）" as data {
+    [NotesProvider]
+    [NotesDatabaseHelper]
+    [Notes]
+  }
+
+  package "tool（通用工具层）" as tool {
+    [ResourceParser]
+    [DataUtils]
+    [BackupUtils]
+    [NightModeHelper]
+  }
+
+  package "gtask（Google 任务同步）" as gtask {
+    [GTaskSyncService]
+    [GTaskManager]
+    [GTaskClient]
+    [GTaskASyncTask]
+  }
+
+  package "gtask.data / gtask.remote / gtask.exception（同步子模块）" as gtask2 {
+    [SqlNote]
+    [TaskList]
+    [Node]
+  }
+}
+
+ui --> model : 使用
+ui --> tool : 字体/背景/夜间模式
+ui --> data : 通过 ContentResolver 访问
+widget --> model
+model --> data : 持久化
+model --> tool
+data ..> gtask2 : 同步时读写
+gtask --> gtask2
+gtask --> model
+@enduml

@@ -24,8 +24,6 @@
     <string name="widget_under_visit_mode">訪客模式下，便籤內容不可見</string>
     <string name="notelist_string_info">...</string>
     <string name="notelist_menu_new">新建便簽</string>
-    <string name="delete_remind_time_message">成功刪除提醒</string>
-    <string name="set_remind_time_message">創建提醒</string>
     <string name="note_alert_expired">已過期</string>
     <string name="format_date_ymd">yyyyMMdd</string>
     <string name="format_datetime_mdhm">MM月dd日 kk:mm</string>
@@ -110,14 +108,12 @@
     <string name="preferences_toast_success_set_accout">同步帳號已設置為%1$s</string>
     <string name="preferences_bg_random_appear_title">新建便籤背景顏色隨機</string>
 
-    <string name="button_delete">刪除</string>
     <string name="call_record_folder_name">通話便籤</string>
     <string name="hint_foler_name">請輸入名稱</string>
 
     <string name="search_label">正在搜索便籤</string>
     <string name="search_hint">搜索便籤</string>
     <string name="search_setting_description">便籤中的文字</string>
-    <string name="search">便籤</string>
     <string name="datetime_dialog_ok">設置</string>
     <string name="datetime_dialog_cancel">取消</string>
     <plurals name="search_results_title">

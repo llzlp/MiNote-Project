@@ -47,6 +47,42 @@
         android:title="@string/menu_alert" />
 
     <item
+        android:id="@+id/menu_pin"
+        android:title="@string/menu_pin" />
+
+    <item
+        android:id="@+id/menu_export_md"
+        android:title="@string/menu_export_md" />
+
+    <item
+        android:id="@+id/menu_export_html"
+        android:title="@string/menu_export_html" />
+
+    <item
+        android:id="@+id/menu_duplicate"
+        android:title="@string/menu_duplicate" />
+
+    <item
+        android:id="@+id/menu_note_info"
+        android:title="@string/menu_note_info" />
+
+    <item
+        android:id="@+id/menu_insert_date"
+        android:title="@string/menu_insert_date" />
+
+    <item
+        android:id="@+id/menu_set_tag"
+        android:title="@string/menu_set_tag" />
+
+    <item
+        android:id="@+id/menu_clear_tag"
+        android:title="@string/menu_clear_tag" />
+
+    <item
+        android:id="@+id/menu_restore"
+        android:title="@string/menu_restore" />
+
+    <item
         android:id="@+id/menu_delete_remind"
         android:title="@string/menu_remove_remind" />
 </menu>
